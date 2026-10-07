@@ -1065,5 +1065,87 @@
     "checkpoint": "Which Python exception does values[3] raise for that three-item list?",
     "checkpoint_answer": "IndexError",
     "checkpoint_feedback": "The index lies outside the list bounds."
+  },
+  {
+    "id": "web-ssrf-recognition",
+    "title": "Junior pentester: recognise an SSRF lead",
+    "path": "junior",
+    "tiers": [
+      "junior"
+    ],
+    "exams": [],
+    "prerequisites": [
+      "scope-basics",
+      "http-tls"
+    ],
+    "learn": "Server-side request forgery (SSRF) occurs when an application can be influenced into making a request to an unintended destination. A URL-like value is only a lead: first ask whether the server uses it to make a request, what the approved lab permits, and what evidence would distinguish that from ordinary client-side navigation. Impact depends on what the server can reach and what response or side effect is exposed. This simulated lesson does not send traffic or test live systems.",
+    "observe": "Simulated finding: a preview feature accepts a URL.\nObservation: the page displays a preview.\nUnknown: whether the browser or the application server fetched the resource.\nNext: inspect the documented lab behaviour and compare a controlled, in-scope example.\nConclusion: possible SSRF lead, not a confirmed vulnerability.",
+    "takeaways": [
+      "Identify which component makes the request.",
+      "A URL input alone does not prove SSRF or impact."
+    ],
+    "connection": "This connects HTTP request handling with trust boundaries and internal service exposure; it supports web assessment reasoning beyond a single certification syllabus.",
+    "minutes": 8,
+    "case_sensitive": false,
+    "sources": [
+      {
+        "title": "PortSwigger Web Security Academy: SSRF",
+        "url": "https://portswigger.net/web-security/ssrf"
+      },
+      {
+        "title": "PortSwigger SSRF learning path",
+        "url": "https://portswigger.net/web-security/learning-paths/ssrf-attacks"
+      }
+    ],
+    "practice": "In SSRF, which component is induced to make an unintended request: the browser or the server?",
+    "answer": "server",
+    "practice_feedback": "The server-side application makes the unintended request; a browser navigating to a URL by itself is not SSRF.",
+    "reinforce": "Does a URL parameter alone prove that the server fetched the supplied destination? Answer yes or no.",
+    "reinforce_answer": "no",
+    "reinforce_feedback": "The parameter is a lead. Evidence must show server-side request behaviour in the authorised lab.",
+    "checkpoint": "A simulated preview feature shows a URL value but provides no evidence of a backend fetch. Is SSRF confirmed? Answer yes or no.",
+    "checkpoint_answer": "no",
+    "checkpoint_feedback": "The observation does not establish which component fetched the content, so the finding remains unconfirmed."
+  },
+  {
+    "id": "web-xss-context",
+    "title": "Junior pentester: trace an XSS context",
+    "path": "junior",
+    "tiers": [
+      "junior"
+    ],
+    "exams": [],
+    "prerequisites": [
+      "scope-basics",
+      "http-tls"
+    ],
+    "learn": "Cross-site scripting (XSS) occurs when untrusted data reaches a browser context where it is interpreted as executable script. Reflected data is not automatically XSS: identify the source, where and how the value is inserted, and whether safe context-aware handling prevents execution. Stored and DOM-based cases follow different data flows. In a real assessment, validate only with harmless proof in the explicitly authorised lab; this simulated lesson does not execute code.",
+    "observe": "Simulated profile page:\nInput: display_name supplied by the user.\nOutput: the value appears as visible text in a page.\nUnknown: whether it is safely encoded and whether a browser execution context is reachable.\nNext: inspect the rendering context and compare a harmless lab marker.\nConclusion: reflection observed; XSS not yet confirmed.",
+    "takeaways": [
+      "Trace controllable data to its browser-side context.",
+      "Reflection alone does not demonstrate script execution."
+    ],
+    "connection": "This connects HTTP input handling, browser interpretation and secure output encoding; it supports web testing and secure development rather than memorising payloads.",
+    "minutes": 8,
+    "case_sensitive": false,
+    "sources": [
+      {
+        "title": "PortSwigger Web Security Academy: XSS",
+        "url": "https://portswigger.net/web-security/cross-site-scripting"
+      },
+      {
+        "title": "PortSwigger: XSS contexts",
+        "url": "https://portswigger.net/web-security/cross-site-scripting/contexts"
+      }
+    ],
+    "practice": "A value appears in a response as ordinary text. Does reflection alone prove XSS? Answer yes or no.",
+    "answer": "no",
+    "practice_feedback": "You still need to understand the browser context and whether the data can be interpreted as executable script.",
+    "reinforce": "What should you trace from the supplied value to judge an XSS lead: the browser context or the server's routing table?",
+    "reinforce_answer": "browser context",
+    "reinforce_feedback": "XSS depends on how the browser interprets the value in the rendered page.",
+    "checkpoint": "A simulated value is safely rendered as text and cannot enter an executable browser context. Is XSS demonstrated? Answer yes or no.",
+    "checkpoint_answer": "no",
+    "checkpoint_feedback": "The scenario gives no evidence of executable script handling; record the safe rendering result rather than claiming XSS."
   }
 ]
