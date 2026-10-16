@@ -1,0 +1,30 @@
+{
+  "title": "Python",
+  "rows": [
+    [
+      "Function",
+      "def double(value):\\n    return value * 2",
+      "return passes a value back to the caller."
+    ],
+    [
+      "JSON input",
+      "import json\\ndata = json.loads(text)",
+      "Use data[\"key\"] for a dictionary value; validate external input."
+    ],
+    [
+      "Virtual environment",
+      "python -m venv .venv\\nsource .venv/bin/activate",
+      "Keep project packages separate."
+    ],
+    [
+      "Run checks",
+      "python -m unittest discover -s tests -v",
+      "Run the project tests; inspect failures before continuing."
+    ],
+    [
+      "File input",
+      "from pathlib import Path\\ntext = Path(\"notes.txt\").read_text()",
+      "Read text; handle missing files and encoding where relevant."
+    ]
+  ]
+}

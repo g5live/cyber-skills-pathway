@@ -1,0 +1,30 @@
+{
+  "title": "SQL injection + SQLMap",
+  "rows": [
+    [
+      "Start with the input",
+      "Record parameter, normal response and controlled change",
+      "Only test an authorised lab; change one variable at a time."
+    ],
+    [
+      "Look for a clue",
+      "Error, true/false difference, timing change",
+      "A difference alone is not proof; repeat a controlled comparison."
+    ],
+    [
+      "SQLMap lab check",
+      "sqlmap -u \"http://LAB/item?id=1\" -p id",
+      "Only your scoped lab URL. Review prompts; automation sends requests."
+    ],
+    [
+      "Confirm the dialect",
+      "Record the DBMS indicated by repeatable evidence",
+      "Do not assume MySQL syntax works in SQL Server or Oracle."
+    ],
+    [
+      "Fix the cause",
+      "Use parameterised queries and appropriate access controls",
+      "Escaping alone is not a general replacement for parameterisation."
+    ]
+  ]
+}

@@ -18,15 +18,37 @@ from core.engine import (
 ALLOWED_TIME_LIMITS = frozenset({300, 600, 1200, 1800, 3600})
 MAX_COMMAND_LENGTH = 500
 
+def session_secret():
+    configured=os.environ.get('SECRET_KEY')
+    if configured:return configured
+    location=Path(os.environ.get('PROGRESS_DB') or str(Path(__file__).resolve().parent/'progress.sqlite3')).with_suffix('.session-secret')
+    try:
+        with location.open('x') as file:
+            os.chmod(location,0o600)
+            file.write(secrets.token_hex(32))
+    except FileExistsError:pass
+    return location.read_text().strip()
+
 app = Flask(__name__)
 app.config.update(
-    SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
+    SECRET_KEY=session_secret(),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
 )
 
 app.config['PROGRESS_DB'] = os.environ.get('PROGRESS_DB') or str(Path(__file__).resolve().parent / 'progress.sqlite3')
+from core.accounts import accounts
+app.register_blueprint(accounts)
 app.register_blueprint(learning)
+from core.resources import resources
+app.register_blueprint(resources)
+from core.tutor import tutor
+app.register_blueprint(tutor)
+@app.context_processor
+def shared_experience():
+    from core.learning_routes import template_helpers
+    return template_helpers()
+
 
 
 @app.route('/quickfire-reinforcement')
@@ -84,6 +106,12 @@ def scenario(index):
     if not scenario_data:
         return redirect(url_for('results'))
 
+    from core.experience import adapted, experience
+    from core.accounts import progress_database
+    if 'concept' in scenario_data:
+        item=adapted(scenario_data['concept'],experience(progress_database()))
+        key={3:'practice',4:'reinforce',5:'checkpoint'}[scenario_data['learning_stage']]
+        scenario_data=dict(scenario_data,objective=item[key],guidance=item['learn'] if difficulty=='learning' else '')
     time_left = max(0, int(end_time - time.time()))
 
     next_index = index + 1 if (index + 1) < session['total_questions'] else None

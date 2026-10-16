@@ -1,0 +1,12 @@
+{
+  "ai": 10,
+  "foundations": 25,
+  "security": 25,
+  "network": 25,
+  "practitioner": 30,
+  "junior": 30,
+  "registered": 10,
+  "offensive": 10,
+  "redteam": 5,
+  "exploit": 5
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Bash + Vim",
+  "rows": [
+    [
+      "Where am I?",
+      "pwd; ls -la",
+      "Confirm location before changing files."
+    ],
+    [
+      "Find a file",
+      "find . -name \"*.log\"",
+      "Search below the current directory."
+    ],
+    [
+      "Search content",
+      "rg -n \"error\" logs/",
+      "Show matching lines and their numbers."
+    ],
+    [
+      "Read a log",
+      "tail -n 40 app.log",
+      "Inspect the last 40 lines."
+    ],
+    [
+      "Permissions",
+      "ls -l script.sh",
+      "Read owner, group and other permissions before changing them."
+    ],
+    [
+      "Vim basics",
+      "vim notes.txt",
+      "i inserts; Esc returns to normal mode; :w saves; :q quits; :q! discards changes."
+    ]
+  ]
+}

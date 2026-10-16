@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "bash",
+    "title": "Bash + Vim",
+    "original": "Bash and Vim - Cybersecurity Reference.pdf"
+  },
+  {
+    "slug": "python",
+    "title": "Python",
+    "original": "Python - Cybersecurity Reference.pdf"
+  },
+  {
+    "slug": "recon",
+    "title": "Recon + enumeration",
+    "original": "Recon and Enumeration - Field Reference.pdf"
+  },
+  {
+    "slug": "windows",
+    "title": "Windows",
+    "original": "Windows - Cybersecurity Reference.pdf"
+  },
+  {
+    "slug": "sqli",
+    "title": "SQL injection + SQLMap",
+    "original": "SQL Injection and SQLMap - Field Reference.pdf"
+  }
+]

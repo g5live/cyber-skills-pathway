@@ -1,22 +1,40 @@
-# Release readiness — cyber-skills-pathway
+# Release readiness
 
-Review date: 2 October 2026. Proposed work, not an implementation or release announcement.
+Reviewed 16 October 2026. Current implementation is a local prototype being prepared for a product launch. The [product roadmap](PRODUCT_ROADMAP.md) owns the proposed sequence and curriculum direction.
 
-## Appropriate next functionality
+## Current evidence
 
-- Improve layout/menu navigation and detailed skills pages for all nine headings, as recorded in the README roadmap.
-- Add meaningful attempt/hint/assistance records, delayed checks, evidence dates and export/reset controls. Separate stage completion from independent skill evidence.
-- Add versioned Security+/CCNA relevance mappings, clear unassessed gaps and more connected exercises.
+| Area | Present state |
+| --- | --- |
+| Curriculum | 175 lessons / 875 stage activities across ten paths; structure and flows tested; independent editorial/subject review outstanding |
+| Learning experience | Three presentation bands, standard-font reading text, notebook accents, light/dark themes and focused routes |
+| Accounts | Local hashed-password accounts and per-account progress files; no hosted recovery or cross-device service |
+| Practice evidence | Optional confidence/help/reflection and recent attempts; delayed recall and practical proficiency assessment outstanding |
+| Tutor | Optional server-side integration and mocked success/failure checks; live provider validation and product-wide quotas outstanding |
+| Verification | 40 automated tests and live route/count checks; browser visual testing was blocked by the installed browser-runtime issue |
 
-## Before a first public release
+## Before an invited hosted beta
 
-- Keep the first supported release explicitly local and single-user. Provide a sample configuration, database backup/reset guidance and reproducible startup steps.
-- Review CSRF protection across every state-changing route, session handling and validation before supporting network hosting. A hosted multi-user edition also needs accounts, ownership checks, migrations, privacy choices and a production deployment configuration.
-- Add CI for route/content regressions and browser checks for navigation, keyboard access, mobile layouts and contrast. The current checks are not full accessibility or security verification.
-- Do not add live command execution to the Flask process. Isolated practice infrastructure belongs in a separately reviewed later phase.
+- [ ] Review the initially supported lessons for correctness, ambiguity, realistic distractors, relatable explanation and primary references; retain lesson/question versions.
+- [ ] Test onboarding with representative learners, including direct entry with prior knowledge and detailed help for unfamiliar concepts.
+- [ ] Complete browser, keyboard, screen-reader, mobile/tablet, zoom/reflow and contrast checks across themes/bands; record results against the proposed WCAG 2.2 AA target.
+- [ ] Use a production WSGI deployment behind HTTPS, with debug disabled, stable secret management and tested staging/production separation.
+- [ ] Provide dependable sign-in, recovery and account ownership; review every state-changing route, CSRF protection, session/cookie controls, input validation and access boundary.
+- [ ] Add server-side authentication and tutor abuse/rate controls; the existing local/session controls are not sufficient evidence for a public service.
+- [ ] Implement durable multi-user storage, migrations, progress import/export/deletion and a tested backup/restore process.
+- [ ] Define privacy/data handling, necessary notices, support contact and incident/vulnerability reporting; review requirements for the chosen audience and jurisdiction before launch.
+- [ ] Review dependencies, fonts, logo, legacy PDF/tutorial provenance and project/content licensing before redistribution or commercial use. Bundled font licence files are present; that is not a complete rights review for all materials.
+- [ ] Set up CI for meaningful route/content/ownership regressions and a clean-install rehearsal on the supported environment.
+- [ ] Test optional tutor behaviour with a live configured model, explicit sharing, unavailable-state, per-user quotas and measured spending limits; otherwise keep it unavailable in the beta offering.
 
-## Shared release preparation
+Use an appropriate versioned [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) requirement set to structure the application security review. These are release criteria, not claims that an audit or compliance certification has been completed.
 
-Before publishing a tagged release, choose a project licence after reviewing tutorial and asset provenance; document installation, supported versions, examples and known limits; add a changelog, issue/PR templates, contribution guidance and a vulnerability-reporting policy; run CI on the claimed platforms and test a clean installation. Add dependency updates and appropriate repository security checks where supported. Provide tagged release notes and usable download assets where relevant. These are readiness recommendations, not GitHub certification or features already delivered.
+## Before a public offering
 
-GitHub references: [community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file) and [releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+- [ ] Complete the invited beta and review learning-transfer, usability, support and cost evidence against agreed thresholds.
+- [ ] Confirm supported pathways, audience and limitations; keep later specialist content accurately scoped.
+- [ ] Choose the product licence and commercial terms, supported hosting/data region, operating ownership and proposed pricing based on measured usage.
+- [ ] Prepare release notes, help/recovery guidance, service-status/support routes and usable download assets.
+- [ ] Resolve critical defects, rehearse rollback/recovery and make a documented go/no-go decision.
+
+All exercises currently remain simulated. Live command execution and attack-box integration require a separate isolated design and review; they are outside the current hosted-beta baseline.

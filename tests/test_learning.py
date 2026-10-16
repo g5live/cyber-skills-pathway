@@ -26,7 +26,7 @@ class LearningTests(unittest.TestCase):
         for url in ('/', '/orientation', '/coverage/security_plus', '/coverage/ccna', '/placement?path=network'):
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200)
-        self.assertIn(b'specialist curriculum planned', self.client.get('/').data)
+        self.assertIn(b'Bounded learning pathway', self.client.get('/').data)
         self.assertEqual(self.client.get('/coverage/unknown').status_code, 404)
 
     def test_progress_requires_order_and_persists_across_clients(self):
@@ -35,10 +35,10 @@ class LearningTests(unittest.TestCase):
         self.assertFalse(advance(self.db, 'permissions', 1))
         second = self.app.test_client()
         self.assertIn(b'1/5 activities completed', second.get('/').data)
-        values = {card['key']:card['percent'] for card in cards(progress(self.db))}
+        values = {card['key']:card['mapped_percent'] for card in cards(progress(self.db))}
         self.assertGreater(values['foundations'], 0)
         self.assertGreater(values['security'], 0)
-        self.assertGreater(values['junior'], 0)
+        self.assertGreater(next(c for c in cards(progress(self.db)) if c['key']=='junior')['shared_count'], 0)
         self.assertEqual(values['exploit'], 0)
 
     def test_lesson_flow_wrong_answer_replay_and_checkpoint(self):
@@ -74,9 +74,9 @@ class FoundationLibraryTests(unittest.TestCase):
         from core.learning import lessons
         content = lessons()
         ids = {item['id'] for item in content}
-        self.assertEqual(len(ids), 30)
+        self.assertEqual(len(ids), 175)
         for path in ('foundations', 'security', 'network'):
-            self.assertEqual(sum(item['path'] == path for item in content), 8)
+            self.assertGreaterEqual(sum(item['path'] == path for item in content), 8)
         for item in content:
             with self.subTest(concept=item['id']):
                 for key in ('learn','observe','practice','answer','reinforce','reinforce_answer',
@@ -135,7 +135,6 @@ class NineTopicQuickfireTests(unittest.TestCase):
             self.assertEqual(response.status_code,200)
             self.assertIn(title.encode(),response.data)
         self.assertEqual(self.client.get('/pathway/unknown').status_code,404)
-        self.assertNotIn(b'Registered Pentester pathway',self.client.get('/').data)
 
     def test_each_topic_and_level_can_start_and_accept_an_answer(self):
         from core.engine import AVAILABLE_MODULES, AVAILABLE_DIFFICULTIES, build_scenario_list

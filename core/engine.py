@@ -21,7 +21,7 @@ def build_scenario_list(modules, difficulty):
         return [dict(id=item['id'], scenario=item['observe'] if difficulty == 'observing' else 'Recall and apply this concept: ' + item['title'],
                      objective=item[prefix], explanation=item[prefix + '_feedback'],
                      guidance=item['learn'] if difficulty == 'learning' else '',
-                     concept=item, learning_stage=stage)
+                     concept=item, learning_stage=stage, choices=item.get('choices',{}).get(str(stage),[]))
                 for item in lessons() if item['path'] in modules]
     # Original command scenarios remain readable as archived material.
     if difficulty not in ('basic', 'standard') or not isinstance(modules, (list, tuple)):
@@ -64,7 +64,7 @@ def validate_command(user_input, modules, difficulty, index):
 
     if 'concept' in scenario:
         correct = matches_answer(scenario['concept'], scenario['learning_stage'], user_input)
-        return {'correct': correct, 'message': 'Answer matches this exercise.' if correct else 'Not quite. Revisit the concept and try again.'}
+        return {'correct': correct, 'message': 'Answer matches this exercise.' if correct else 'Not quite. '+scenario['concept'].get('misconception','Revisit the concept and try again.')}
 
     val = scenario.get("validation", {})
     user_parts = user_input.strip().split()

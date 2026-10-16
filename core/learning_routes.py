@@ -1,14 +1,17 @@
 import hmac
 import secrets
 from flask import Blueprint, current_app, render_template, request, redirect, url_for, session, abort, flash
-from core.learning import lessons, progress, advance, cards, preference, coverage, STAGES, matches_answer, PATHWAYS
+from core.learning import lessons, progress, advance, cards, preference, coverage, STAGES, matches_answer, PATHWAYS, record_attempt, recent_attempts
 
 learning = Blueprint('learning', __name__)
-PATHS = ('foundations', 'security', 'network')
+PATHS = ('foundations', 'security', 'network', 'ai')
+from core.experience import LEVELS, THEMES, setting, recommend, adapted, experience, study_routes
+from core.accounts import learner
 
 
 def database():
-    return current_app.config['PROGRESS_DB']
+    from core.accounts import progress_database
+    return progress_database()
 
 
 def csrf():
@@ -26,7 +29,7 @@ def protect_forms():
 
 @learning.context_processor
 def template_helpers():
-    return {'csrf_token': csrf, 'stages': STAGES, 'pathway_names': {key: icon + ' ' + title for key, icon, title, _ in PATHWAYS}}
+    return {'experience': experience(database()), 'experience_mode': setting(database(),'level'), 'theme': setting(database(), 'theme'), 'levels': LEVELS, 'learner': learner(), 'csrf_token': csrf, 'stages': STAGES, 'pathway_names': {key: icon + ' ' + title for key, icon, title, _ in PATHWAYS}}
 
 
 @learning.route('/')
@@ -35,7 +38,7 @@ def dashboard():
     selected = preference(database())
     content = sorted(lessons(), key=lambda item: item['path'] != selected)
     return render_template('dashboard.html', cards=cards(records), lessons=content, records=records,
-                           selected=selected)
+                           selected=selected, recommendations=recommend(records,selected,focus=setting(database(),'study_focus')), study_focus=study_routes().get(setting(database(),'study_focus')))
 
 
 @learning.route('/orientation', methods=['GET', 'POST'])
@@ -44,6 +47,9 @@ def orientation():
         path = request.form.get('path')
         if path not in PATHS:
             abort(400)
+        level=request.form.get('level','auto')
+        if level not in (*LEVELS,'auto'):abort(400)
+        setting(database(),'level',level)
         preference(database(), path)
         return redirect(url_for('learning.dashboard'))
     return render_template('orientation.html')
@@ -71,6 +77,7 @@ def placement():
 @learning.route('/learn/<concept>', methods=['GET', 'POST'])
 def lesson(concept):
     item = next((item for item in lessons() if item['id'] == concept), None)
+    if item is not None: item = adapted(item, experience(database()))
     if item is None:
         abort(404)
     completed = progress(database()).get(concept, 0)
@@ -80,8 +87,16 @@ def lesson(concept):
         if request.form.get('stage') != str(stage) or completed == 5:
             abort(400, 'This stage has already changed. Reload the lesson.')
         answer_key = {3: 'answer', 4: 'reinforce_answer', 5: 'checkpoint_answer'}.get(stage)
-        if answer_key and not matches_answer(item, stage, request.form.get('answer', '')):
-            message = 'Not quite. Review the lesson notes below and trace the example before trying again.'
+        answer=request.form.get('answer','')
+        correct=not answer_key or matches_answer(item,stage,answer)
+        if answer_key:
+            if len(answer)>500:abort(400)
+            confidence=request.form.get('confidence','unsure')
+            assistance=request.form.get('assistance','unrecorded')
+            if confidence not in ('guess','unsure','confident') or assistance not in ('unrecorded','unaided','notes','tutor'):abort(400)
+            record_attempt(database(),concept,stage,answer,correct,confidence,assistance,request.form.get('reflection',''))
+        if answer_key and not correct:
+            message = 'Not quite. '+item.get('misconception','Review the lesson notes below and trace the example before trying again.')
         elif advance(database(), concept, stage):
             if answer_key:
                 prefix = {3: 'practice', 4: 'reinforce', 5: 'checkpoint'}[stage]
@@ -113,3 +128,25 @@ def pathway(path):
         abort(404)
     content = [item for item in lessons() if item['path'] == path]
     return render_template('pathway.html', card=card, lessons=content, records=progress(database()))
+
+
+@learning.route('/preferences',methods=['GET','POST'])
+def preferences():
+    if request.method=='POST':
+        level=request.form.get('level');theme=request.form.get('theme')
+        if level not in (*LEVELS, 'auto') or theme not in THEMES:abort(400)
+        setting(database(),'level',level);setting(database(),'theme',theme)
+        return redirect(url_for('learning.dashboard'))
+    return render_template('preferences.html')
+
+
+@learning.route('/study',methods=['GET','POST'])
+def study():
+    routes=study_routes()
+    if request.method=='POST':
+        focus=request.form.get('focus','')
+        if focus and focus not in routes:abort(400)
+        setting(database(),'study_focus',focus)
+        return redirect(url_for('learning.dashboard'))
+    content={item['id']:item for item in lessons()}
+    return render_template('study.html',routes=routes,content=content,records=progress(database()),focus=setting(database(),'study_focus'),attempts=recent_attempts(database()))

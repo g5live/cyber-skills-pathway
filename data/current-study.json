@@ -1,0 +1,56 @@
+{
+  "security": {
+    "title": "Security+ — close the mechanism gaps",
+    "description": "Cloud and identity boundaries first, then evidence, endpoint controls, email and cryptography. Based on the current reinforcement priorities; no personal score is embedded.",
+    "concepts": [
+      "cloud-casb-ztna",
+      "cloud-tenant-isolation",
+      "telemetry-source",
+      "nac-edr",
+      "access-models",
+      "adaptive-auth",
+      "email-auth",
+      "crypto-key-roles",
+      "ipsec-components",
+      "separation-paths",
+      "risk-impact-frequency"
+    ]
+  },
+  "ccna": {
+    "title": "CCNA — NAT, subnetting and command decisions",
+    "description": "Practise the current course topics and revisit earlier ACL, SSH and backup-route distinctions.",
+    "concepts": [
+      "nat-pat",
+      "subnet-host-budget",
+      "acl-decision",
+      "ssh-vty-roles",
+      "floating-route"
+    ]
+  },
+  "web": {
+    "title": "Web labs — understand the next step",
+    "description": "Repeat the request, context and SQLMap decision chain. These are simulations; they do not contact your labs.",
+    "concepts": [
+      "request-baseline",
+      "sql-context",
+      "union-shape",
+      "sqlmap-selected-input",
+      "sqlmap-enumeration",
+      "enumeration-next-step",
+      "docker-lab-lifecycle"
+    ]
+  },
+  "code": {
+    "title": "Project understanding — Python, Go and crypto",
+    "description": "Trace the mechanics already encountered in your tools and Go lessons. No jump ahead to unstudied HTTP-client implementation.",
+    "concepts": [
+      "python-cli-boundary",
+      "python-json-validation",
+      "async-concurrency-rate",
+      "crypto-tool-promises",
+      "go-bytes-runes",
+      "go-error-flow",
+      "go-interface-types"
+    ]
+  }
+}

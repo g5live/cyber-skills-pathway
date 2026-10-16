@@ -1,0 +1,30 @@
+{
+  "title": "Windows",
+  "rows": [
+    [
+      "Identity",
+      "whoami /all",
+      "Inspect current user, groups and privileges."
+    ],
+    [
+      "Network configuration",
+      "ipconfig /all",
+      "Check address, gateway and DNS configuration."
+    ],
+    [
+      "Connections",
+      "Get-NetTCPConnection",
+      "Inspect TCP connections in PowerShell."
+    ],
+    [
+      "Services",
+      "Get-Service",
+      "Check service names and status."
+    ],
+    [
+      "Integrity",
+      "Get-FileHash .\\\\sample.bin -Algorithm SHA256",
+      "Compare against a trusted hash; a match does not establish safety."
+    ]
+  ]
+}

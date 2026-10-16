@@ -1,0 +1,30 @@
+{
+  "title": "Recon + enumeration",
+  "rows": [
+    [
+      "Scope",
+      "Record authorised target, purpose and limits",
+      "Know where you may test before sending requests."
+    ],
+    [
+      "Discover services",
+      "nmap -sV <TARGET_IP>",
+      "On an authorised lab target: identify services, then verify hints."
+    ],
+    [
+      "Inspect one service",
+      "nmap -p <PORT> -sV <TARGET_IP>",
+      "Narrow the question instead of repeating broad scans."
+    ],
+    [
+      "Web response",
+      "curl -I <LAB_URL>",
+      "Inspect response headers; a header is a clue, not proof."
+    ],
+    [
+      "Record a lead",
+      "Observation \u2192 interpretation \u2192 next check",
+      "Separate what you saw from what you inferred."
+    ]
+  ]
+}

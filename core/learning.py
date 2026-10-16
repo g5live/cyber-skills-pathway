@@ -3,9 +3,11 @@ import json
 from contextlib import contextmanager
 import sqlite3
 from pathlib import Path
+from functools import lru_cache
 
 STAGES = ('Learning', 'Observing', 'Practising', 'Reinforcing', 'Checking')
 PATHWAYS = [
+    ('ai', '✦', 'Utilising AI', False),
     ('foundations', '🧱', 'Foundational Skills', False),
     ('security', '🛡️', 'Security Basics', False),
     ('network', '🌐', 'Network Basics', False),
@@ -18,8 +20,15 @@ PATHWAYS = [
 ]
 
 
+@lru_cache(maxsize=2)
+def _read_lessons(path, modified, size):
+    # Catalogue data is read-only; adaptation builds a separate dict.
+    return json.loads(Path(path).read_text())
+
 def lessons():
-    return json.loads((Path(__file__).resolve().parents[1] / 'data/learning.json').read_text())
+    path=Path(__file__).resolve().parents[1]/'data/learning.json'
+    stat=path.stat()
+    return _read_lessons(str(path),stat.st_mtime_ns,stat.st_size)
 
 
 @contextmanager
@@ -66,10 +75,23 @@ def cards(records):
     content = lessons()
     result = []
     for key, icon, title, planned in PATHWAYS:
-        mapped = [item for item in content if key in item['tiers']]
+        owned=[item for item in content if item['path']==key]
+        lookup={item['id']:item for item in content}
+        references={item['id'] for item in content if key in item['tiers']}
+        pending=[dependency for item in owned for dependency in item.get('prerequisites',[])]
+        visited=set()
+        while pending:
+            dependency=pending.pop()
+            if dependency in visited:continue
+            visited.add(dependency)
+            if dependency in lookup:
+                references.add(dependency)
+                pending.extend(lookup[dependency].get('prerequisites',[]))
+        mapped=[item for item in content if item['id'] in references]
         result.append(dict(key=key, icon=icon, title=title, planned=planned,
-                           percent=coverage(records, mapped), count=len(mapped),
-                           own_count=sum(item['path'] == key for item in mapped)))
+                           percent=coverage(records,owned),count=len(owned),own_count=len(owned),
+                           shared_count=sum(item['path']!=key for item in mapped),
+                           mapped_percent=coverage(records,mapped)))
     return result
 
 
@@ -81,3 +103,16 @@ def matches_answer(item, stage, answer):
         candidate, expected = candidate.casefold(), expected.casefold()
     alternatives = item.get(key + '_alternatives', [])
     return candidate == expected or any(candidate == (' '.join(value.split()) if item.get('case_sensitive') else ' '.join(value.split()).casefold()) for value in alternatives)
+
+
+def record_attempt(database, concept, stage, answer, correct, confidence='unsure', assistance='unrecorded', reflection=''):
+    with connect(database) as db:
+        db.execute('CREATE TABLE IF NOT EXISTS attempts (id INTEGER PRIMARY KEY, concept TEXT NOT NULL, stage INTEGER NOT NULL, answer TEXT NOT NULL, correct INTEGER NOT NULL, confidence TEXT NOT NULL, assistance TEXT NOT NULL, reflection TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)')
+        db.execute('INSERT INTO attempts (concept,stage,answer,correct,confidence,assistance,reflection) VALUES (?,?,?,?,?,?,?)',(concept,stage,answer[:500],int(correct),confidence,assistance,reflection[:2000]))
+
+def recent_attempts(database):
+    with connect(database) as db:
+        exists=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='attempts'").fetchone()
+        if not exists:return []
+        db.row_factory=sqlite3.Row
+        return [dict(row) for row in db.execute('SELECT concept,stage,correct,confidence,assistance,reflection,created_at FROM attempts ORDER BY id DESC LIMIT 10')]
