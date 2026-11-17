@@ -1,0 +1,63 @@
+{
+  "python-virtual-environments": {
+    "title": "Recover a broken project environment",
+    "artifact": "PyCharm interpreter: /projects/lab/.venv/bin/python → 3.15\nInstalled packages directory: .venv/lib/python3.14/site-packages\nRequirements: Flask==3.1.3\nTraceback: ModuleNotFoundError: flask",
+    "tasks": [
+      {"prompt": "Which Python version does the active interpreter report?", "answers": ["3.15"]},
+      {"prompt": "Which directory contains packages that the active interpreter will not use? Copy the path shown.", "answers": [".venv/lib/python3.14/site-packages"]},
+      {"prompt": "Choose the repair: rebuild the environment with the intended interpreter, or change the Flask pin without checking it first. Enter rebuild or change pin.", "answers": ["rebuild"]}
+    ],
+    "rubric": "Explain why the interpreter version controls package lookup; verify the import and dependency consistency from the replacement environment before discarding the backup."
+  },
+  "subnet-host-budget": {
+    "title": "Size a new room network",
+    "artifact": "Allocated: 192.0.2.0/24\nRoom A: 52 usable IPv4 addresses\nAllocate the smallest normal LAN block at the start of the allocation.",
+    "tasks": [
+      {"prompt": "How many host bits does Room A need?", "answers": ["6"]},
+      {"prompt": "What is the resulting prefix?", "answers": ["/26", "26"]},
+      {"prompt": "Give the first usable IP address.", "answers": ["192.0.2.1"]},
+      {"prompt": "Give the last usable IP address.", "answers": ["192.0.2.62"]}
+    ],
+    "rubric": "Explain why 2^5 − 2 is insufficient. Use the block start and end to justify both usable boundaries, and state where the next /26 starts."
+  },
+  "ccna-wlan-trunk": {
+    "title": "Find why the voice VLAN stops at the trunk",
+    "artifact": "SW1 Gi0/1: trunking; allowed 10,30; native 99\nSW2 Gi0/1: trunking; allowed 10; native 99\nSW1 phone and SW2 voice service both use VLAN 30.",
+    "tasks": [
+      {"prompt": "Which VLAN crosses neither end-to-end path as configured?", "answers": ["30", "vlan 30"]},
+      {"prompt": "Which switch is missing that VLAN on its allowed list?", "answers": ["sw2"]},
+      {"prompt": "Does the evidence show a native VLAN mismatch? Yes or no.", "answers": ["no"]}
+    ],
+    "rubric": "Explain why a trunk can be up while one VLAN cannot cross it. Propose an approved allowed-list correction and verify the operational list and a test call."
+  },
+  "security-monitoring": {
+    "title": "Locate a missing event in the monitoring pipeline",
+    "artifact": "Endpoint 10:04Z: test event ID 811 created\nCollector 10:05Z: ID 811 received\nParser 10:05Z: rejected unknown timestamp format\nSIEM: no alert for ID 811",
+    "tasks": [
+      {"prompt": "Which common identifier links the records?", "answers": ["811"]},
+      {"prompt": "At which component did the observed failure occur?", "answers": ["parser", "parsing"]},
+      {"prompt": "Does this evidence prove a rule would fail on a parsed event? Yes or no.", "answers": ["no"]}
+    ],
+    "rubric": "Distinguish event generation, collection, parsing and alerting. Retest with fresh event IDs; confirm successful parsing before judging the alert rule."
+  },
+  "security-change-authority": {
+    "title": "Make a rollback decision from a change record",
+    "artifact": "Change CH-42: approved 22:00–22:30 UTC\n22:05Z: firewall rule applied\n22:09Z: service health check fails twice\nApproved rollback trigger: two consecutive failed health checks",
+    "tasks": [
+      {"prompt": "What change ID should the evidence be tied to?", "answers": ["ch-42"]},
+      {"prompt": "How many failed checks meet the trigger?", "answers": ["2", "two"]},
+      {"prompt": "Which action is now approved: expand rollout or roll back? Enter rollback or expand.", "answers": ["rollback", "roll back"]}
+    ],
+    "rubric": "Explain how you know the trigger was met, what you would verify after rollback, and what evidence would remain inconclusive."
+  },
+  "junior-nmap-import": {
+    "title": "Write a defensible retest note",
+    "artifact": "Baseline: 443/tcp open; 8443/tcp open\nRetest selected ports: 443 only\nRetest: 443/tcp refused from the recorded test network",
+    "tasks": [
+      {"prompt": "What explicit outcome was recorded for port 443?", "answers": ["refused", "connection refused"]},
+      {"prompt": "Was port 8443 reassessed? Yes or no.", "answers": ["no"]},
+      {"prompt": "Which claim is justified for 8443: fixed, closed or not retested?", "answers": ["not retested"]}
+    ],
+    "rubric": "Use the selected port list and test vantage point. Distinguish a refusal from a verified remediation claim, and identify what you would retest next."
+  }
+}

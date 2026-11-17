@@ -1,0 +1,338 @@
+{
+  "security_plus": {
+    "title": "Security+ SY0-701",
+    "source": "https://certcop.s3.us-east-2.amazonaws.com/Brochure/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf",
+    "objectives": [
+      {
+        "id": "1.1",
+        "lesson": "control-functions"
+      },
+      {
+        "id": "1.2",
+        "lesson": "cia"
+      },
+      {
+        "id": "1.3",
+        "lesson": "security-change-authority"
+      },
+      {
+        "id": "1.4",
+        "lesson": "crypto-key-roles"
+      },
+      {
+        "id": "2.1",
+        "lesson": "security-threat-actors"
+      },
+      {
+        "id": "2.2",
+        "lesson": "security-attack-surface"
+      },
+      {
+        "id": "2.3",
+        "lesson": "vulnerability-lifecycle"
+      },
+      {
+        "id": "2.4",
+        "lesson": "security-indicators"
+      },
+      {
+        "id": "2.5",
+        "lesson": "security-mitigation-choice"
+      },
+      {
+        "id": "3.1",
+        "lesson": "security-architecture-models"
+      },
+      {
+        "id": "3.2",
+        "lesson": "segmentation-verification"
+      },
+      {
+        "id": "3.3",
+        "lesson": "security-data-protection"
+      },
+      {
+        "id": "3.4",
+        "lesson": "restore-dependencies"
+      },
+      {
+        "id": "4.1",
+        "lesson": "security-hardening"
+      },
+      {
+        "id": "4.2",
+        "lesson": "security-asset-retirement"
+      },
+      {
+        "id": "4.3",
+        "lesson": "patch-rollout"
+      },
+      {
+        "id": "4.4",
+        "lesson": "security-monitoring"
+      },
+      {
+        "id": "4.5",
+        "lesson": "nac-edr"
+      },
+      {
+        "id": "4.6",
+        "lesson": "identity-lifecycle"
+      },
+      {
+        "id": "4.7",
+        "lesson": "security-automation-ops"
+      },
+      {
+        "id": "4.8",
+        "lesson": "incident-triage"
+      },
+      {
+        "id": "4.9",
+        "lesson": "telemetry-source"
+      },
+      {
+        "id": "5.1",
+        "lesson": "security-governance"
+      },
+      {
+        "id": "5.2",
+        "lesson": "risk-register"
+      },
+      {
+        "id": "5.3",
+        "lesson": "supplier-access"
+      },
+      {
+        "id": "5.4",
+        "lesson": "security-privacy-compliance"
+      },
+      {
+        "id": "5.5",
+        "lesson": "security-assurance"
+      },
+      {
+        "id": "5.6",
+        "lesson": "security-awareness-response"
+      }
+    ]
+  },
+  "ccna": {
+    "title": "CCNA 200-301 v1.1",
+    "source": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf",
+    "objectives": [
+      {
+        "id": "1.1",
+        "lesson": "ccna-device-roles"
+      },
+      {
+        "id": "1.2",
+        "lesson": "ccna-topology"
+      },
+      {
+        "id": "1.3",
+        "lesson": "ccna-media"
+      },
+      {
+        "id": "1.4",
+        "lesson": "ccna-interface-faults"
+      },
+      {
+        "id": "1.5",
+        "lesson": "tcp-udp"
+      },
+      {
+        "id": "1.6",
+        "lesson": "subnet-host-budget"
+      },
+      {
+        "id": "1.7",
+        "lesson": "ccna-private-addressing"
+      },
+      {
+        "id": "1.8",
+        "lesson": "ccna-ipv6-config"
+      },
+      {
+        "id": "1.9",
+        "lesson": "ccna-ipv6-types"
+      },
+      {
+        "id": "1.10",
+        "lesson": "ccna-host-ip"
+      },
+      {
+        "id": "1.11",
+        "lesson": "ccna-wireless-rf"
+      },
+      {
+        "id": "1.12",
+        "lesson": "ccna-virtualisation"
+      },
+      {
+        "id": "1.13",
+        "lesson": "switch-cam-learning"
+      },
+      {
+        "id": "2.1",
+        "lesson": "ccna-vlan-ports"
+      },
+      {
+        "id": "2.2",
+        "lesson": "ccna-wlan-trunk"
+      },
+      {
+        "id": "2.3",
+        "lesson": "ccna-cdp-lldp"
+      },
+      {
+        "id": "2.4",
+        "lesson": "ccna-lacp"
+      },
+      {
+        "id": "2.5",
+        "lesson": "ccna-rapid-spanning-tree"
+      },
+      {
+        "id": "2.6",
+        "lesson": "ccna-wlan-architecture"
+      },
+      {
+        "id": "2.7",
+        "lesson": "ccna-wlan-uplinks"
+      },
+      {
+        "id": "2.8",
+        "lesson": "ccna-management-access"
+      },
+      {
+        "id": "2.9",
+        "lesson": "ccna-wlan-gui"
+      },
+      {
+        "id": "3.1",
+        "lesson": "ccna-routing-table"
+      },
+      {
+        "id": "3.2",
+        "lesson": "routing-specificity"
+      },
+      {
+        "id": "3.3",
+        "lesson": "ccna-static-ipv6"
+      },
+      {
+        "id": "3.4",
+        "lesson": "ccna-ospf-segment"
+      },
+      {
+        "id": "3.5",
+        "lesson": "ccna-first-hop"
+      },
+      {
+        "id": "4.1",
+        "lesson": "ccna-nat-pools"
+      },
+      {
+        "id": "4.2",
+        "lesson": "ccna-ntp"
+      },
+      {
+        "id": "4.3",
+        "lesson": "ccna-dns-dhcp"
+      },
+      {
+        "id": "4.4",
+        "lesson": "ccna-snmp"
+      },
+      {
+        "id": "4.5",
+        "lesson": "ccna-syslog"
+      },
+      {
+        "id": "4.6",
+        "lesson": "dhcp-relay-scope"
+      },
+      {
+        "id": "4.7",
+        "lesson": "ccna-qos"
+      },
+      {
+        "id": "4.8",
+        "lesson": "ccna-ssh-config"
+      },
+      {
+        "id": "4.9",
+        "lesson": "ccna-file-transfer"
+      },
+      {
+        "id": "5.1",
+        "lesson": "ccna-security-terms"
+      },
+      {
+        "id": "5.2",
+        "lesson": "security-awareness-response"
+      },
+      {
+        "id": "5.3",
+        "lesson": "ccna-access-local"
+      },
+      {
+        "id": "5.4",
+        "lesson": "ccna-password-policy"
+      },
+      {
+        "id": "5.5",
+        "lesson": "ipsec-components"
+      },
+      {
+        "id": "5.6",
+        "lesson": "acl-decision"
+      },
+      {
+        "id": "5.7",
+        "lesson": "ccna-layer2-guard"
+      },
+      {
+        "id": "5.8",
+        "lesson": "ccna-aaa"
+      },
+      {
+        "id": "5.9",
+        "lesson": "ccna-wpa"
+      },
+      {
+        "id": "5.10",
+        "lesson": "ccna-wlan-psk"
+      },
+      {
+        "id": "6.1",
+        "lesson": "ccna-automation-effects"
+      },
+      {
+        "id": "6.2",
+        "lesson": "ccna-controller"
+      },
+      {
+        "id": "6.3",
+        "lesson": "ccna-fabric"
+      },
+      {
+        "id": "6.4",
+        "lesson": "ccna-netops-ai"
+      },
+      {
+        "id": "6.5",
+        "lesson": "ccna-rest"
+      },
+      {
+        "id": "6.6",
+        "lesson": "ccna-automation-tools"
+      },
+      {
+        "id": "6.7",
+        "lesson": "python-json-validation"
+      }
+    ]
+  }
+}

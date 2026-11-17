@@ -1,6 +1,6 @@
 # Product roadmap
 
-Updated 16 October 2026. Proposed product direction and release criteria; implementation status is recorded separately in [release readiness](RELEASE_READINESS.md). There is no committed public launch date yet.
+Updated 17 November 2026. Proposed product direction and release criteria; implementation status is recorded separately in [release readiness](RELEASE_READINESS.md). There is no committed public launch date yet.
 
 ## Product purpose
 
@@ -23,7 +23,7 @@ A sensible first supported scope is **Utilising AI, Foundational Skills, Securit
 
 ## Curriculum: expand by purpose and evidence
 
-The catalogue has 175 lessons / 875 stage activities. Next investment should deepen the lessons people use and add the missing skills revealed by practice. Treat a new lesson as a small teachable capability, not a target count.
+The catalogue has 279 lessons / 1,395 stage activities. Next investment should deepen the lessons people use and add the missing skills revealed by practice. Treat a new lesson as a small teachable capability, not a target count.
 
 A lesson should include:
 
@@ -47,7 +47,7 @@ Before publishing a content batch, check correctness, answer ambiguity, prerequi
 | Utilising AI | Brief-writing, context handovers, output verification and workflow evaluation | Improve a flawed brief and verify the resulting artifact against a rubric |
 | Later specialist paths | Deeper prerequisite chains, original scenarios and reviewed practical evidence | A bounded independent task with documented scope and assistance |
 
-Version certificate relevance against official objectives before marketing exam preparation. Keep professional registration and certification outcomes separate from app activity. Use original questions and permitted assets; do not reproduce provider exam banks.
+The first versioned coverage maps link each numbered SY0-701 and CCNA v1.1 objective to a lead lesson. Verify the coverage of subtopics and build version-specific exercises before marketing full exam preparation. Add SY0-801 and CCNA v2.0 separately without replacing the existing maps. Keep professional registration and certification outcomes separate from app activity. Use original questions and permitted assets; do not reproduce provider exam banks.
 
 ## Skill understanding and learner evidence
 
@@ -102,6 +102,6 @@ Agree pilot success thresholds before reviewing the results. Completion rate and
 
 1. Select a small core lesson set and run an editorial/answer-quality review with independent subject input.
 2. Prepare an observed pilot script and consent/feedback approach; select representative learners without contacting anyone automatically.
-3. Build one complete delayed-recall and skills-evidence journey.
-4. Prototype hosted identity/storage migration and production deployment in staging.
+3. Evaluate the implemented delayed recall and skills-evidence journey with learners before expanding it.
+4. Rehearse the private WSGI staging setup and prototype managed identity and storage migration before hosted beta.
 5. Run the release-readiness checks and an invited beta before choosing a public date.

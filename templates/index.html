@@ -1,142 +1,4 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>g5live Scenario Environment</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #f0f0f0;
-            margin: 0;
-            display: flex;
-            height: 100vh;
-        }
-
-        /* Left Pane: The Briefing */
-        .lesson-pane {
-            flex: 1;
-            padding: 2rem;
-            background-color: #1e1e1e;
-            border-right: 2px solid #333;
-            overflow-y: auto;
-        }
-        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;}
-        .scenario-box { background-color: #2d2d2d; padding: 1.5rem; border-radius: 8px; border-left: 5px solid #FF8C00; margin-bottom: 20px; line-height: 1.5;}
-        .objective-box { background-color: #2d2d2d; padding: 1.5rem; border-radius: 8px; border-left: 5px solid #9b59b6; margin-bottom: 20px;}
-        .explanation-box { display: none; background-color: #28a745; color: #121212; padding: 1.5rem; border-radius: 8px; margin-top: 20px; font-weight: bold;}
-
-        /* Right Pane: The Workspace */
-        .workspace-pane {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background-color: #000000;
-        }
-        .terminal-header {
-            background-color: #333;
-            color: #C0C0C0;
-            padding: 10px 20px;
-            font-family: monospace;
-            font-size: 0.9rem;
-            display: flex;
-            justify-content: space-between;
-        }
-        .terminal-window {
-            padding: 20px;
-            flex: 1;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
-        }
-        .prompt { color: #28a745; margin-right: 10px; }
-        .prompt-path { color: #3498db; margin-right: 10px; }
-        .input-line { display: flex; align-items: center; margin-bottom: 10px; }
-
-        input[type="text"] {
-            background: transparent;
-            border: none;
-            color: #f0f0f0;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
-            flex: 1;
-            outline: none;
-            caret-color: #FF8C00;
-        }
-
-        .feedback { margin-top: 15px; font-family: monospace; display: none; }
-        .error-text { color: #dc3545; }
-        .status-info { color: #3498db; }
-        .status-success { color: #28a745; }
-
-        .run-btn {
-            background-color: #C0C0C0;
-            color: #1e1e1e;
-            border: none;
-            padding: 10px 20px;
-            font-weight: bold;
-            cursor: pointer;
-            align-self: flex-end;
-            margin: 20px;
-            border-radius: 4px;
-        }
-        .run-btn:hover { background-color: #ffffff; }
-    </style>
-</head>
-<body>
-
-    <!-- Left Side: Scenario and Instructions -->
-    <div class="lesson-pane">
-        <div class="header">
-            <h2>Quickfire Reinforcement</h2>
-            <div style="display: flex; align-items: center; gap: 20px;">
-                <!-- Timer Display -->
-                <span id="timer-display" style="font-family: monospace; font-size: 1.2rem; background: #333; padding: 5px 10px; border-radius: 4px; color: #FF8C00;">00:00</span>
-                <span style="color: #9b59b6; font-weight: bold;">g5live // Lab</span>
-            </div>
-        </div>
-
-        <div class="scenario-box">
-            <h3>Situation Report</h3>
-            <pre>{{ scenario.scenario }}</pre>{% if scenario.guidance %}<p>{{ scenario.guidance }}</p>{% endif %}
-        </div>
-
-        <div class="objective-box">
-            <h3>Objective</h3>
-            <p>{{ scenario.objective }}</p>
-        </div>
-
-        <div id="explanation-box" class="explanation-box">
-            <p><strong>Success:</strong> <span id="explanation-text">{{ scenario.explanation }}</span></p>
-
-            {% if next_index is not none %}
-                <button class="run-btn" style="background-color: #121212; color: white;" onclick="window.location.href='/scenario/{{ next_index }}'">Next question</button>
-            {% else %}
-                <button class="run-btn" style="background-color: #9b59b6; color: white;" onclick="window.location.href='/results'">Finish Quickfire & View Results</button>
-            {% endif %}
-        </div>
-    </div>
-
-    <!-- Right Side: Simulated Terminal -->
-    <div class="workspace-pane">
-        <div class="terminal-header">
-            <span>Answer workspace</span>
-            <span>Simulation · no execution</span>
-        </div>
-
-        <div class="terminal-window">
-            <div class="input-line">
-                <span class="prompt">answer&gt;</span>
-                <input type="text" id="cli-input" placeholder="Type your answer here..." autocomplete="off" spellcheck="false" data-index="{{ index }}">
-            </div>
-
-            <div id="terminal-feedback" class="feedback"></div>
-        </div>
-
-        <button class="run-btn" onclick="executeCommand()">Check Answer</button>
-    </div>
-
-    <script>
+{% extends 'learning_base.html' %}{% from 'notebook.html' import margin_note with context %}{% block content %}<span class="eyebrow">QUICKFIRE REINFORCEMENT</span><h1>One question.<br>Make the connection.</h1>{{ margin_note("Read the situation, then the question. What is it actually asking you to work out?", "Identify the clue that changes the decision.", "Identify the deciding evidence; apply the mechanism.") }}<p class="badge" id="timer-display">00:00</p><div class="split"><div><article class="card"><h2>Situation</h2><pre>{{ scenario.scenario }}</pre>{% if scenario.guidance %}<p>{{ scenario.guidance }}</p>{% endif %}<h2>Your next decision</h2><p>{{ scenario.objective }}</p></article><div id="explanation-box" class="card" style="display:none" role="status"><strong>Why it fits:</strong><p id="explanation-text">{{ scenario.explanation }}</p>{% if next_index is not none %}<a class="button" href="/scenario/{{ next_index }}">Next question ↗</a>{% else %}<a class="button" href="/results">See results ↗</a>{% endif %}</div></div><article class="card"><h2>Your answer</h2><label for="cli-input">Type the answer or command</label>{% if scenario.choices %}<fieldset class="activity-options"><legend>Choose the best answer</legend>{% for option in scenario.choices %}<label class="answer-option"><input type="radio" name="quickfire-answer" value="{{ option.value }}"><span>{{ option.label }}</span></label>{% endfor %}</fieldset>{% endif %}<input type="{{ 'hidden' if scenario.choices else 'text' }}" id="cli-input" autocomplete="off" maxlength="500" spellcheck="false" data-index="{{ index }}"><p class="muted">Practice workspace · commands are never executed.</p><button onclick="executeCommand()">Check answer</button><div id="terminal-feedback" role="status" style="display:none"></div></article></div>    <script>
         // Setup the live countdown timer
         let timeLeft = {{ time_left }};
         const timerDisplay = document.getElementById('timer-display');
@@ -172,7 +34,8 @@
 
         async function executeCommand() {
             const inputField = document.getElementById('cli-input');
-            const userCommand = inputField.value.trim();
+            const selectedAnswer = document.querySelector('input[name="quickfire-answer"]:checked');
+            const userCommand = selectedAnswer ? selectedAnswer.value : inputField.value.trim();
 
             const index = parseInt(inputField.getAttribute('data-index'));
 
@@ -195,6 +58,7 @@
                     renderFeedback(feedbackBox, userCommand, data.message, 'status-success');
                     explanationBox.style.display = 'block';
                     inputField.disabled = true;
+                    document.querySelectorAll('input[name="quickfire-answer"]').forEach(option => { option.disabled = true; });
                 } else {
                     renderFeedback(feedbackBox, userCommand, data.message, 'error-text');
                 }
@@ -217,5 +81,4 @@
             container.append(status);
         }
     </script>
-</body>
-</html>
+{% endblock %}

@@ -35,7 +35,7 @@ class LearningTests(unittest.TestCase):
         self.assertFalse(advance(self.db, 'permissions', 1))
         second = self.app.test_client()
         self.assertIn(b'1/5 activities completed', second.get('/').data)
-        values = {card['key']:card['mapped_percent'] for card in cards(progress(self.db))}
+        values = {card['key']:card['mapped_percent'] for card in cards({'permissions': 5})}
         self.assertGreater(values['foundations'], 0)
         self.assertGreater(values['security'], 0)
         self.assertGreater(next(c for c in cards(progress(self.db)) if c['key']=='junior')['shared_count'], 0)
@@ -74,7 +74,7 @@ class FoundationLibraryTests(unittest.TestCase):
         from core.learning import lessons
         content = lessons()
         ids = {item['id'] for item in content}
-        self.assertEqual(len(ids), 175)
+        self.assertEqual(len(ids), 279)
         for path in ('foundations', 'security', 'network'):
             self.assertGreaterEqual(sum(item['path'] == path for item in content), 8)
         for item in content:

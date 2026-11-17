@@ -1,17 +1,19 @@
 # Release readiness
 
-Reviewed 16 October 2026. Current implementation is a local prototype being prepared for a product launch. The [product roadmap](PRODUCT_ROADMAP.md) owns the proposed sequence and curriculum direction.
+Reviewed 17 November 2026. Current implementation is a local prototype being prepared for a product launch. The [product roadmap](PRODUCT_ROADMAP.md) owns the proposed sequence and curriculum direction.
 
 ## Current evidence
 
 | Area | Present state |
 | --- | --- |
-| Curriculum | 175 lessons / 875 stage activities across ten paths; structure and flows tested; independent editorial/subject review outstanding |
+| Curriculum | 279 lessons / 1,395 stage activities across ten paths; structure and flows tested; independent editorial/subject review outstanding |
 | Learning experience | Three presentation bands, standard-font reading text, notebook accents, light/dark themes and focused routes |
-| Accounts | Local hashed-password accounts and per-account progress files; no hosted recovery or cross-device service |
-| Practice evidence | Optional confidence/help/reflection and recent attempts; delayed recall and practical proficiency assessment outstanding |
+| Accounts | Per-account SQLite progress, learner export and operator recovery that revokes sessions; private single-instance staging prepared, no hosted rollout |
+| Practice evidence | 12 delayed recall items with first-attempt evidence and six simulated evidence packs; reasoning is self-reviewed |
 | Tutor | Optional server-side integration and mocked success/failure checks; live provider validation and product-wide quotas outstanding |
-| Verification | 40 automated tests and live route/count checks; browser visual testing was blocked by the installed browser-runtime issue |
+| Verification | Automated route, content, ownership and restore checks; independent curriculum review and browser accessibility checks remain open |
+
+See the [private staging and recovery runbook](PRIVATE_STAGING.md) for the supported rehearsal setup.
 
 ## Before an invited hosted beta
 

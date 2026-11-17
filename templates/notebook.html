@@ -1,0 +1,8 @@
+{% macro margin_note(beginner, intermediate, professional, label='A note for this step') -%}
+<aside class="margin-note" aria-label="{{ label }}">
+<svg class="note-arrow" width="70" height="37" viewBox="0 0 70 37" fill="none" aria-hidden="true"><path d="M65 4C41 2 55 33 10 25M11 25L21 17M11 25L22 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="margin-label">{{ 'in the margin' if experience=='beginner' else 'worth noting' if experience=='intermediate' else 'KEY CONNECTION' }}</span>
+<p>{{ beginner if experience=='beginner' else intermediate if experience=='intermediate' else professional }}</p>
+{% if experience=='beginner' %}<span class="pencil-trace" aria-hidden="true"></span>{% endif %}
+</aside>
+{%- endmacro %}

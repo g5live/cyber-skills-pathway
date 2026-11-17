@@ -4,7 +4,6 @@ import time
 from pathlib import Path
 from core.learning_routes import learning
 from core.learning import PATHWAYS
-
 from flask import Flask, render_template, redirect, url_for, request, jsonify, session
 from core.engine import (
     AVAILABLE_DIFFICULTIES,
@@ -37,8 +36,9 @@ app.config.update(
 )
 
 app.config['PROGRESS_DB'] = os.environ.get('PROGRESS_DB') or str(Path(__file__).resolve().parent / 'progress.sqlite3')
-from core.accounts import accounts
+from core.accounts import accounts, register_account_commands
 app.register_blueprint(accounts)
+register_account_commands(app)
 app.register_blueprint(learning)
 from core.resources import resources
 app.register_blueprint(resources)

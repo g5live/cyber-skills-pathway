@@ -1,0 +1,36 @@
+{% extends 'learning_base.html' %}
+{% block content %}
+<h1>Delayed recall</h1>
+<p>Try a changed example at least 48 hours after completing the lesson. We keep your first revisit answer, confidence and reported help separately from completion. One matched answer is evidence for that example, not proof of mastery.</p>
+{% if item %}
+  <h2>{{ title }}</h2>
+  {% if entry.submitted_at %}
+  <p class="notice">{{ entry.evidence }} · Confidence: {{ entry.confidence }} · Help: {{ entry.assistance }}.</p>
+  <p>Your answer: {{ entry.answer }}</p>
+  <p>{{ item.feedback }}</p>
+  <p>Expected: {{ item.answers|join(' / ') }}</p>
+  {% elif entry.due %}
+  <form method="post" class="card">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="version" value="{{ item.version }}">
+    <p>{{ item.prompt }}</p>
+    <label>Your answer <input name="answer" required maxlength="500" autocomplete="off"></label>
+    <label>Confidence <select name="confidence" required><option value="">Choose…</option><option value="guess">Guess</option><option value="unsure">Unsure</option><option value="confident">Confident</option></select></label>
+    <label>Help used <select name="assistance" required><option value="">Choose…</option><option value="unaided">Unaided</option><option value="notes">Notes</option><option value="tutor">Tutor or other person</option></select></label>
+    <button>Record first revisit</button>
+  </form>
+  {% else %}
+  <p>Not assessed yet. Revisit from <time datetime="{{ entry.due_at }}">{{ entry.due_at }}</time> (UTC).</p>
+  {% endif %}
+  <p><a href="{{ url_for('learning.recall_queue') }}">Back to delayed recall</a></p>
+{% else %}
+  <ul>
+  {% for row in evidence %}
+    <li><a href="{{ url_for('learning.recall_lesson', concept=row.concept) }}">{{ titles[row.concept] }}</a> — {{ row.evidence }}{% if not row.submitted_at %} · {{ 'Ready now' if row.due else 'Due ' ~ row.due_at ~ ' (UTC)' }}{% endif %}</li>
+  {% else %}
+    <li>Nothing scheduled yet. Finish a lesson with an available revisit to start the delay.</li>
+  {% endfor %}
+  </ul>
+  <p class="muted">This first set covers selected lessons. Older completions without a recorded recall schedule start the delay when you first open this page.</p>
+{% endif %}
+{% endblock %}

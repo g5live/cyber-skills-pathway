@@ -1,0 +1,1 @@
+<fieldset class="activity-options"><legend>Choose the best answer for this scenario</legend>{% for option in activity_choices %}<label class="answer-option"><input type="radio" name="answer" value="{{ option.value }}" required><span>{{ option.label }}</span></label>{% endfor %}</fieldset>

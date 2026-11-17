@@ -1,5 +1,8 @@
 import hmac
 import secrets
+import json
+from pathlib import Path
+from core import practical, recall
 from flask import Blueprint, current_app, render_template, request, redirect, url_for, session, abort, flash
 from core.learning import lessons, progress, advance, cards, preference, coverage, STAGES, matches_answer, PATHWAYS, record_attempt, recent_attempts
 
@@ -98,6 +101,8 @@ def lesson(concept):
         if answer_key and not correct:
             message = 'Not quite. '+item.get('misconception','Review the lesson notes below and trace the example before trying again.')
         elif advance(database(), concept, stage):
+            if stage == 5:
+                recall.schedule(database(), concept)
             if answer_key:
                 prefix = {3: 'practice', 4: 'reinforce', 5: 'checkpoint'}[stage]
                 flash(item[prefix + '_feedback'], 'learning')
@@ -108,17 +113,64 @@ def lesson(concept):
     index = next(i for i, entry in enumerate(sequence) if entry['id'] == concept)
     next_lesson = sequence[index + 1] if index + 1 < len(sequence) else None
     return render_template('learning_lesson.html', lesson=item, stage=stage, completed=completed,
-                           message=message, related=related, next_lesson=next_lesson)
+                           message=message, related=related, next_lesson=next_lesson,
+                           practical_available=concept in practical.exercises())
 
 
 @learning.route('/coverage/<exam>')
 def exam_coverage(exam):
     if exam not in ('security_plus', 'ccna'):
         abort(404)
-    content = [item for item in lessons() if exam in item['exams']]
+    index = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'exam-objectives.json').read_text())
+    blueprint = index[exam]
+    lookup = {item['id']: item for item in lessons()}
+    content = [dict(lookup[row['lesson']], objective=row['id']) for row in blueprint['objectives']]
     records = progress(database())
-    return render_template('coverage.html', exam='Security+' if exam == 'security_plus' else 'CCNA',
+    return render_template('coverage.html', exam=blueprint['title'], source=blueprint['source'],
                            lessons=content, records=records, percent=coverage(records, content))
+
+
+@learning.get('/recall')
+def recall_queue():
+    db = database()
+    recall.sync_schedules(db)
+    titles = {item['id']: item['title'] for item in lessons()}
+    return render_template('recall.html', evidence=recall.entries(db), titles=titles)
+
+
+@learning.route('/recall/<concept>', methods=['GET', 'POST'])
+def recall_lesson(concept):
+    item = recall.questions().get(concept)
+    if item is None:
+        abort(404)
+    db = database()
+    if request.method == 'POST':
+        if request.form.get('version') != str(item['version']) or not recall.submit(
+            db, concept, item['version'], request.form.get('answer', ''),
+            request.form.get('confidence', ''), request.form.get('assistance', ''),
+        ):
+            abort(400, 'The revisit is not due, has already been recorded, or the form is incomplete.')
+        return redirect(url_for('learning.recall_lesson', concept=concept))
+    entry = next((record for record in recall.entries(db) if record['concept'] == concept), None)
+    if entry is None:
+        abort(404)
+    title = next(lesson['title'] for lesson in lessons() if lesson['id'] == concept)
+    return render_template('recall.html', item=item, entry=entry, title=title)
+
+
+@learning.route('/practical/<concept>', methods=['GET', 'POST'])
+def practical_lesson(concept):
+    pack = practical.exercises().get(concept)
+    if pack is None:
+        abort(404)
+    db = database()
+    if request.method == 'POST':
+        answers = [request.form.get(f'part-{i}', '') for i in range(len(pack['tasks']))]
+        if not practical.record(db, concept, answers, request.form.get('reasoning', ''),
+                                request.form.get('assistance', '')):
+            abort(400, 'Complete every field. An earlier first attempt cannot be replaced.')
+        return redirect(url_for('learning.practical_lesson', concept=concept))
+    return render_template('practical.html', pack=pack, result=practical.result(db, concept), concept=concept)
 
 
 @learning.route('/pathway/<path>')
@@ -149,4 +201,4 @@ def study():
         setting(database(),'study_focus',focus)
         return redirect(url_for('learning.dashboard'))
     content={item['id']:item for item in lessons()}
-    return render_template('study.html',routes=routes,content=content,records=progress(database()),focus=setting(database(),'study_focus'),attempts=recent_attempts(database()))
+    return render_template('study.html',routes=routes,content=content,records=progress(database()),focus=setting(database(),'study_focus'),attempts=recent_attempts(database()), practical_packs=practical.exercises())

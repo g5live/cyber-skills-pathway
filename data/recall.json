@@ -1,0 +1,74 @@
+{
+  "linux-navigation": {
+    "version": 1,
+    "prompt": "You opened a second support shell but cannot tell which working directory it started in. Which command prints the absolute path without changing it?",
+    "answers": ["pwd"],
+    "feedback": "pwd reports the current directory for that shell. It leaves files and shell state alone."
+  },
+  "python-virtual-environments": {
+    "version": 1,
+    "prompt": "A test app launches successfully with /opt/lab/.venv/bin/python, but another terminal reports an import error. What should you compare first: the package name, the interpreter paths, or the network address?",
+    "answers": ["interpreter paths", "the interpreter paths"],
+    "feedback": "Check the executable in each terminal. A package installed for one interpreter is not automatically available in the other."
+  },
+  "subnet-host-budget": {
+    "version": 1,
+    "prompt": "A training room needs 50 ordinary usable IPv4 addresses in a single equal-sized subnet. What is the longest prefix that meets the requirement? Include the slash.",
+    "answers": ["/26", "26"],
+    "feedback": "Five host bits yield 30 ordinary usable addresses; six yield 62. The prefix is 32 minus 6, or /26."
+  },
+  "ccna-wlan-trunk": {
+    "version": 1,
+    "prompt": "Two switches trunk VLANs 30 and 40. Voice in VLAN 40 works locally at both ends but not across the link. The allowed lists show SW-A: 30,40 and SW-B: 30. Which VLAN is missing from the second list?",
+    "answers": ["40", "vlan 40"],
+    "feedback": "The trunk must carry VLAN 40 at both ends. Confirm the operational list and forwarding state after an authorised change."
+  },
+  "ccna-routing-table": {
+    "version": 1,
+    "prompt": "A route is shown as S 198.51.100.0/26 [10/0] via 192.0.2.2. What is the administrative distance?",
+    "answers": ["10"],
+    "feedback": "The first value in [distance/metric] is administrative distance. The next hop is the separate address after via."
+  },
+  "ccna-ospf-segment": {
+    "version": 1,
+    "prompt": "On a two-router point-to-point link, the OSPFv2 neighbours are FULL and neither router is listed as DR. Is the absence of a DR expected? Answer yes or no.",
+    "answers": ["yes"],
+    "feedback": "A point-to-point OSPF network does not elect a DR/BDR. A FULL adjacency is consistent with this network type."
+  },
+  "security-mitigation-choice": {
+    "version": 1,
+    "prompt": "A supplier appliance cannot be patched this week. Staff devices can currently reach its administration UI, but only the management VLAN needs access. Which compensating network control directly reduces this exposure?",
+    "answers": ["segmentation", "network segmentation", "ACL", "access control list"],
+    "feedback": "Restrict the path to the management VLAN and verify both expected access and denial. This does not remove the underlying weakness."
+  },
+  "security-data-protection": {
+    "version": 1,
+    "prompt": "A team retires an encrypted removable drive. The risk being assessed is unauthorised reading of files from the removed drive, not interception across a wire. Which data state is relevant?",
+    "answers": ["at rest", "data at rest"],
+    "feedback": "The files are stored on a medium, so this is data at rest. Check ownership and how the encryption keys were handled as well."
+  },
+  "security-change-authority": {
+    "version": 1,
+    "prompt": "A permitted configuration change passed a syntax check, but the service check now fails and the approved rollback trigger is met. What action should follow?",
+    "answers": ["rollback", "roll back"],
+    "feedback": "Use the agreed rollback when its trigger is met, then verify service recovery and record what happened."
+  },
+  "security-monitoring": {
+    "version": 1,
+    "prompt": "A firewall shows a synthetic deny event locally. The collector has no record for that device during the test. Which stage comes first in the investigation: collection or alert tuning?",
+    "answers": ["collection"],
+    "feedback": "Check whether the event reached the collector before judging the rule. No alert by itself cannot establish a rule failure."
+  },
+  "incident-triage": {
+    "version": 1,
+    "prompt": "An alert claims malware, but the only artefact is an old signature match on an offline test machine. Which action is justified first: validate the alert or declare an estate-wide incident?",
+    "answers": ["validate the alert", "validate"],
+    "feedback": "Confirm source, date and asset context before widening the incident. Preserve the original alert as evidence, not as an established conclusion."
+  },
+  "junior-nmap-import": {
+    "version": 1,
+    "prompt": "The original scan lists an administration port. The second scan was stopped before reaching that port. How should it be reported: fixed, closed or not retested?",
+    "answers": ["not retested"],
+    "feedback": "No new observation was made. Only an actual retest can establish the recorded outcome from that vantage point."
+  }
+}

@@ -1,23 +1,27 @@
-{% extends 'learning_base.html' %}{% block content %}
+{% extends 'learning_base.html' %}{% from 'notebook.html' import margin_note with context %}{% block content %}
+
 <p class="muted">{{ lesson.path }} · About {{ lesson.minutes }} minutes</p>
-<h1>{{ lesson.title }}</h1>
+<h1>{{ lesson.title }}</h1><span class="badge">{{ levels[experience] }}</span>
+{{ margin_note('What changes? Why does it change? What would I see? Keep those three questions beside the example.', 'Mechanism → observation → next decision. Note the connection you want to retain.', lesson.connection, 'Learning approach') }}
+<details class="card" {{ 'open' if experience=='beginner' else '' }}><summary>Plain-English help & terminology <span class="margin-question" aria-hidden="true">?</span></summary><p>{{ lesson.get('plain',lesson.connection) }}</p>{% for term,meaning in lesson.get('glossary',{}).items() %}<p><strong>{{ term }}</strong> — {{ meaning }}</p>{% endfor %}<p>Start with what changes, what stays the same and how you would check the result.</p></details>
 {% if related %}<p>Suggested preparation: {% for entry in related %}<a href="{{ url_for('learning.lesson',concept=entry.id) }}">{{ entry.title }}</a>{{ ' · ' if not loop.last else '' }}{% endfor %}. You can still start here.</p>{% endif %}
 <ol class="steps">{% for name in stages %}<li class="{{ 'active' if loop.index==stage else '' }}">{{ name }}{% if loop.index<=completed %} ✓{% endif %}</li>{% endfor %}</ol>
-{% for feedback in get_flashed_messages(category_filter=['learning']) %}<div class="notice" role="status"><strong>Why that fits:</strong> {{ feedback }}</div>{% endfor %}
+{% for feedback in get_flashed_messages(category_filter=['learning']) %}<div class="notice" role="status"><strong class="ink-underline">Why that fits:</strong> {{ feedback }}</div>{% endfor %}
 {% if completed==5 %}
-<div class="notice">Starter cycle completed. This records activity, not independent retention or exam readiness. A delayed, unfamiliar assessment is still needed.</div>
+<div class="notice">Starter cycle completed. This records activity, not independent retention or exam readiness. A delayed, unfamiliar assessment is still needed. <a href="{{ url_for('learning.recall_queue') }}">Check available revisits</a>.</div>
 <h2>Review</h2><p>{{ lesson.learn }}</p><pre>{{ lesson.observe }}</pre>
 {% if next_lesson %}<a class="button" href="{{ url_for('learning.lesson',concept=next_lesson.id) }}">Next: {{ next_lesson.title }}</a>{% endif %} <a href="/">Back to dashboard</a>
 {% else %}
-<div class="card"><h2>{{ stages[stage-1] }}</h2>
-{% if stage==1 %}<p>{{ lesson.learn }}</p>{% if lesson.takeaways %}<h3>Keep in mind</h3><ul>{% for point in lesson.takeaways %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
-{% elif stage==2 %}<pre>{{ lesson.observe }}</pre><p>Trace each step. What does this show, and what would it leave unproven?</p>
-{% else %}<p>{{ lesson.practice if stage==3 else lesson.reinforce if stage==4 else lesson.checkpoint }}</p>{% endif %}
+<div class="card study-sheet"><div class="sheet-label">{{ 'WORKING NOTES' if experience=='beginner' else 'CONCEPT NOTES' if experience=='intermediate' else 'APPLICATION' }}</div><h2>{{ stages[stage-1] }}</h2>
+{% if stage==1 %}<p>{{ lesson.learn }}</p>{% if lesson.takeaways %}<h3 class="hand-heading">Keep in mind <span class="ink-emphasis" aria-hidden="true">!</span></h3><ul>{% for point in lesson.takeaways %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+{% elif stage==2 %}<pre>{{ lesson.observe }}</pre><p class="annotation study-pointer">{{ 'Follow each step. Circle the bit that changed.' if experience=='beginner' else 'Notice the change. Explain the result.' if experience=='intermediate' else 'Observation ≠ proof.' }}</p><p>Trace each step. What does this show, and what would it leave unproven?</p>
+{% else %}{% if stage==3 and lesson.practice_evidence %}<p class="muted">Simulated evidence</p><pre>{{ lesson.practice_evidence }}</pre>{% endif %}<p>{{ lesson.practice if stage==3 else lesson.reinforce if stage==4 else lesson.checkpoint }}</p>{% endif %}
 {% if message %}<p role="alert">{{ message }}</p>{% endif %}
-<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="stage" value="{{ stage }}">{% if stage>=3 %}<label>Your answer <input name="answer" required autocomplete="off" maxlength="500"></label>{% endif %}<button>{{ 'Check answer' if stage>=3 else 'Continue' }}</button></form></div>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="stage" value="{{ stage }}">{% if stage>=3 %}{% set activity_choices=lesson.get('choices',{}).get(stage|string,[]) %}{% if activity_choices %}{% include 'activity_choices.html' %}{% else %}<label>Your answer <input name="answer" required autocomplete="off" maxlength="500"></label>{% endif %}<details class="practice-context"><summary>Record confidence and help used (optional)</summary><label>How certain are you? <select name="confidence"><option value="unsure">Unsure / not recorded</option><option value="guess">Guess</option><option value="confident">Confident</option></select></label><label>Help used <select name="assistance"><option value="unrecorded">Not recorded</option><option value="unaided">Unaided</option><option value="notes">Notes / worked example</option><option value="tutor">Tutor / explanation</option></select></label><label>Your reasoning or a distinction to revisit <textarea name="reflection" maxlength="2000" placeholder="What clue mattered? What still feels uncertain?"></textarea></label><p class="muted">Saved locally with this attempt. Your explanation is not automatically graded.</p></details>{% endif %}<button>{{ 'Check answer' if stage>=3 else 'Continue' }}</button></form></div>
 {% if stage>=3 %}<details class="card"><summary>Revisit the explanation and worked example</summary><p>{{ lesson.learn }}</p><pre>{{ lesson.observe }}</pre><p class="muted">Using these notes makes this assisted practice; completion still does not establish independent retention.</p></details>{% endif %}
 <p class="muted">Submitted commands and code are never executed. These are short starter exercises; reinforcement and checkpoints do not yet measure delayed retention.</p>
 {% endif %}
-<h2>How this connects</h2><p>{{ lesson.connection }}</p>
+{% if practical_available %}<p><a class="button secondary" href="{{ url_for('learning.practical_lesson', concept=lesson.id) }}">Try the evidence-pack exercise</a></p>{% endif %}
+{% if lesson.misconception %}<aside class="notice"><strong>Easy trap to avoid</strong><p>{{ lesson.misconception }}</p></aside>{% endif %}<h2 class="hand-heading">How this connects</h2><p>{{ lesson.connection }}</p>
 {% if lesson.sources %}<p>Further reading: {% for source in lesson.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }}</a>{{ ' · ' if not loop.last else '' }}{% endfor %}</p>{% endif %}
-{% endblock %}
+<div class="card"><h2>A different way to explain it?</h2><p>Ask for a hint, a familiar example or help interpreting a result. Tutor answers don’t award progress.</p><a class="button secondary" href="{{ url_for('tutor.ask',concept=lesson.id) }}">Ask the optional AI tutor ↗</a></div>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'learning_base.html' %}
+{% block content %}
+<h1>{{ pack.title }}</h1>
+<p>Read this synthetic evidence pack. Keep your decision tied to the clues you can point to.</p>
+<pre>{{ pack.artifact }}</pre>
+{% if result %}
+  <p class="notice">{{ result.matched }}/{{ result.total }} fields matched on the first attempt · Reported help: {{ result.assistance }}.</p>
+  <ol>{% for task in pack.tasks %}<li>{{ task.prompt }} <strong>{{ task.answers[0] }}</strong></li>{% endfor %}</ol>
+  <h2>Review your reasoning</h2>
+  <p>{{ result.reasoning }}</p><p>{{ pack.rubric }}</p>
+  <p class="muted">The fields are checked automatically. Use the rubric to review your explanation; the explanation itself is not graded.</p>
+{% else %}
+  <form method="post" class="card">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% for task in pack.tasks %}<label>{{ task.prompt }} <input name="part-{{ loop.index0 }}" required maxlength="500"></label>{% endfor %}
+    <label>Explain which evidence supports your decision <textarea name="reasoning" required maxlength="2000"></textarea></label>
+    <label>Help used <select name="assistance" required><option value="">Choose…</option><option value="unaided">Unaided</option><option value="notes">Notes</option><option value="tutor">Tutor or other person</option></select></label>
+    <button>Submit first attempt</button>
+  </form>
+{% endif %}
+<p><a href="{{ url_for('learning.lesson', concept=concept) }}">Back to the lesson</a></p>
+{% endblock %}

@@ -1,8 +1,10 @@
 # Pathway catalogue
 
-Updated 16 October 2026: 175 owned lessons / 875 activities. This index describes available content, not learner attainment.
+Updated 17 November 2026: 279 owned lessons / 1395 stage activities. This index describes content, not learner attainment.
 
-## Utilising AI — 10
+The in-app coverage pages map Security+ SY0-701 and CCNA v1.1 by numbered objective. New exam versions will receive separate mappings.
+
+## Utilising AI — 20
 
 1. Give an agent a useful brief (`ai-brief`)
 2. Context, memory and useful handovers (`ai-context`)
@@ -14,8 +16,18 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 8. Share enough context, not every private detail (`ai-data-minimisation`)
 9. Ask for a usable structure, then validate it (`ai-structured-output`)
 10. Review an agent’s actions and preserve a useful handover (`ai-workflow-review`)
+11. Review instructions embedded in a document (`ai-injection-review`)
+12. Set an approval point for an irreversible action (`ai-tool-approval`)
+13. Build a small evaluation set (`ai-eval-cases`)
+14. Check whether a source supports a claim (`ai-source-attribution`)
+15. Audit a redacted evidence pack (`ai-redaction-review`)
+16. Handle invalid model output (`ai-schema-failure`)
+17. Design a useful fallback without AI (`ai-fallback`)
+18. Estimate and cap model use (`ai-model-cost`)
+19. Review a proposed code change (`ai-review-edits`)
+20. Write a handover with evidence and open questions (`ai-handover-evidence`)
 
-## Foundational Skills — 25
+## Foundational Skills — 32
 
 1. Linux: orient yourself (`linux-navigation`)
 2. Linux: files, paths and careful changes (`linux-files`)
@@ -42,8 +54,15 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 23. Virtual environments: interpreter and packages belong together (`python-virtual-environments`)
 24. Go loops: identify what changes the condition (`go-loop-progress`)
 25. Go structs: measure layout instead of guessing (`go-struct-layout`)
+26. Pick the device that owns the network decision (`ccna-device-roles`)
+27. Verify client address settings on three platforms (`ccna-host-ip`)
+28. Separate VMs, containers and VRFs (`ccna-virtualisation`)
+29. Read REST requests and status codes (`ccna-rest`)
+30. Choose configuration or infrastructure automation (`ccna-automation-tools`)
+31. Evaluate AI output in network operations (`ccna-netops-ai`)
+32. Use automation with verification and rollback (`ccna-automation-effects`)
 
-## Security Basics — 25
+## Security Basics — 38
 
 1. Security: confidentiality, integrity and availability (`cia`)
 2. Linux permissions and least privilege (`permissions`)
@@ -70,8 +89,21 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 23. A finding is not a completed fix (`vulnerability-lifecycle`)
 24. Prevent, detect and correct: choose the job (`control-functions`)
 25. Least privilege and separation of duties (`privilege-duties`)
+26. Distinguish threat, weakness, exploit and mitigation (`ccna-security-terms`)
+27. Choose password controls and alternatives (`ccna-password-policy`)
+28. Separate authentication, authorisation and accounting (`ccna-aaa`)
+29. Compare wireless protection modes (`ccna-wpa`)
+30. Compare actor resources, access and motivation (`security-threat-actors`)
+31. Trace the exposed path to a vulnerability (`security-attack-surface`)
+32. Interpret a suspicious activity indicator (`security-indicators`)
+33. Pick a control that interrupts the observed path (`security-mitigation-choice`)
+34. Choose a control for the data state (`security-data-protection`)
+35. Compare infrastructure ownership and isolation (`security-architecture-models`)
+36. Build a useful phishing reporting exercise (`security-awareness-response`)
+37. Configure local device login without exposing shared secrets (`ccna-access-local`)
+38. Configure and verify a WPA2 personal WLAN (`ccna-wlan-psk`)
 
-## Network Basics — 25
+## Network Basics — 56
 
 1. Networks: hosts, switches and routers (`network-model`)
 2. IPv4: addresses and subnet scope (`subnets`)
@@ -98,8 +130,39 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 23. IPv6 neighbour discovery: do not substitute ARP (`ipv6-neighbour-discovery`)
 24. Port numbers: useful hints, not identity proof (`protocol-port-evidence`)
 25. DHCP relay: reach the right server from another subnet (`dhcp-relay-scope`)
+26. Read campus, data centre and branch topologies (`ccna-topology`)
+27. Choose copper or fibre from link requirements (`ccna-media`)
+28. Read link errors before changing speed or duplex (`ccna-interface-faults`)
+29. Recognise private IPv4 ranges (`ccna-private-addressing`)
+30. Configure and verify an IPv6 interface prefix (`ccna-ipv6-config`)
+31. Distinguish IPv6 scope and delivery types (`ccna-ipv6-types`)
+32. Read channel and signal evidence (`ccna-wireless-rf`)
+33. Verify data and voice VLAN membership (`ccna-vlan-ports`)
+34. Verify a directly connected neighbour (`ccna-cdp-lldp`)
+35. Check an EtherChannel bundle (`ccna-lacp`)
+36. Compare autonomous and controller-managed APs (`ccna-wlan-architecture`)
+37. Trace wireless infrastructure from AP to switch (`ccna-wlan-uplinks`)
+38. Choose a network device management path (`ccna-management-access`)
+39. Trace a wireless client through GUI settings (`ccna-wlan-gui`)
+40. Read a routing entry from code to next hop (`ccna-routing-table`)
+41. Choose default, network, host or floating routes (`ccna-static-ipv6`)
+42. Keep a default gateway available (`ccna-first-hop`)
+43. Verify static and pool-based source NAT (`ccna-nat-pools`)
+44. Check time synchronisation on network devices (`ccna-ntp`)
+45. Separate polling from notifications (`ccna-snmp`)
+46. Read syslog facility and severity (`ccna-syslog`)
+47. Trace classification, marking and congestion treatment (`ccna-qos`)
+48. Compare TFTP and FTP for device operations (`ccna-file-transfer`)
+49. Compare distributed and controller-based operations (`ccna-controller`)
+50. Trace underlay, overlay and controller APIs (`ccna-fabric`)
+51. Verify DHCP snooping, ARP inspection and port security (`ccna-layer2-guard`)
+52. Trace address allocation and name resolution (`ccna-dns-dhcp`)
+53. Verify tagging and native VLAN on an interswitch link (`ccna-wlan-trunk`)
+54. Read Rapid PVST port roles and guard actions (`ccna-rapid-spanning-tree`)
+55. Verify OSPF adjacencies and segment roles (`ccna-ospf-segment`)
+56. Configure and prove remote SSH access (`ccna-ssh-config`)
 
-## Security Practitioner — 30
+## Security Practitioner — 38
 
 1. Security practitioner: observations and evidence (`evidence-triage`)
 2. Triage: determine impact before choosing urgency (`incident-triage`)
@@ -131,8 +194,16 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 28. Direction, requirement and procedure (`policy-standard-procedure`)
 29. Write a finding someone can act on (`finding-structure`)
 30. Retest: fixed, partial, or not yet established (`retest-outcome`)
+31. Run an approved change with a tested rollback (`security-change-authority`)
+32. Apply a secure baseline without breaking the service (`security-hardening`)
+33. Choose monitoring and validate alert flow (`security-monitoring`)
+34. Decide which security action to automate (`security-automation-ops`)
+35. Relate policy, standard and accountable ownership (`security-governance`)
+36. Separate privacy handling from a compliance claim (`security-privacy-compliance`)
+37. Choose an audit, assessment or penetration test (`security-assurance`)
+38. Retire devices and data with evidence (`security-asset-retirement`)
 
-## Junior Pentester — 30
+## Junior Pentester — 40
 
 1. Junior pentester: scope before tools (`scope-basics`)
 2. Junior pentester: recognise an SSRF lead (`web-ssrf-recognition`)
@@ -164,8 +235,18 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 28. Prove the input → consumer → trigger chain (`writable-trigger-chain`)
 29. Windows: local identity and domain scope (`windows-identity-scope`)
 30. Minimal proof and a reproducible lab record (`reproduce-minimal-proof`)
+31. Turn a scan into a targeted retest (`junior-nmap-import`)
+32. Verify the certificate on a selected service (`junior-tls-verify`)
+33. Trace the file upload validation boundary (`junior-upload-boundary`)
+34. Check that personalised responses are not shared (`junior-cache-isolation`)
+35. Retest a session after logout (`junior-session-revoke`)
+36. Compare API response fields across roles (`junior-api-field-authz`)
+37. Interpret a bounded rate-limit check (`junior-rate-limit-evidence`)
+38. Trace a redirect without following it blindly (`junior-redirect-review`)
+39. Compare observed and intended firewall behaviour (`junior-config-diff`)
+40. Check version evidence before matching an advisory (`junior-reproduce-version`)
 
-## Registered Pentester — 10
+## Registered Pentester — 20
 
 1. Registered pentester pathway: engagement planning (`assessment-planning`)
 2. Translate the brief into testable objectives (`engagement-objectives`)
@@ -177,8 +258,18 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 8. Group fixes by cause and dependency (`remediation-roadmap`)
 9. Limitations are part of the result (`assessment-limitations`)
 10. Close out access, evidence and outstanding decisions (`engagement-closeout`)
+11. Explain what an assessment sample covers (`registered-sampling`)
+12. Assign remediation and validation owners (`registered-ownership`)
+13. Distinguish an accepted risk from a fix (`registered-risk-acceptance`)
+14. Agree a change to the rules of engagement (`registered-change-control`)
+15. Produce a client-safe evidence excerpt (`registered-evidence-redact`)
+16. Record independence and conflicts (`registered-assurance-independence`)
+17. Hand over a suspected real incident (`registered-incident-handoff`)
+18. Write a retest scope statement (`registered-scope-delta`)
+19. Link executive claims to technical evidence (`registered-executive-claim`)
+20. Review final report delivery and retention (`registered-delivery-review`)
 
-## Offensive Security — 10
+## Offensive Security — 15
 
 1. Offensive security: trust boundaries and assumptions (`trust-boundaries`)
 2. Attack surface: entry, authority and useful consequence (`attack-surface-model`)
@@ -190,19 +281,34 @@ Updated 16 October 2026: 175 owned lessons / 875 activities. This index describe
 8. A version match is not a demonstrated exploit (`exploitability-validation`)
 9. Controlled proof: stop at the agreed consequence (`controlled-proof`)
 10. Break the chain at a meaningful control boundary (`chain-mitigation`)
+11. Verify authorisation at each hop (`offensive-authz-chain`)
+12. Choose a bounded credential proof (`offensive-credential-scope`)
+13. Validate an assumed outbound path (`offensive-egress-path`)
+14. Identify the smallest break in a chain (`offensive-control-chain`)
+15. Track authority across process boundaries (`offensive-identity-transition`)
 
-## Red Team Ops — 5
+## Red Team Ops — 10
 
 1. Red team ops: objectives and controlled exercises (`exercise-objectives`)
 2. Threat emulation: behaviour tied to an agreed objective (`threat-emulation`)
 3. Detection exercise: expected signal and actual response (`detection-exercise`)
 4. Deconfliction and stop conditions (`exercise-deconfliction`)
 5. Turn exercise results into measurable improvements (`purple-team-learning`)
+6. Define an observable emulation hypothesis (`redteam-hypothesis`)
+7. Trace an emulation event through the pipeline (`redteam-telemetry-gap`)
+8. Apply a stop and escalation condition (`redteam-safe-stop`)
+9. Retest a detection against a changed example (`redteam-variation`)
+10. Report what an exercise did and did not prove (`redteam-coverage-note`)
 
-## Exploit Developer — 5
+## Exploit Developer — 10
 
 1. Exploit developer: inputs, bounds and failures (`input-boundaries`)
 2. Memory bounds: object size and valid access (`memory-bounds`)
 3. Integer calculations: validate before allocation (`integer-validation`)
 4. Reproduce and minimise a failure (`crash-reproduction`)
 5. Fix the cause and add a regression check (`mitigation-regression`)
+6. Read fields in the correct byte order (`exploit-byte-order`)
+7. Check signedness before indexing (`exploit-signedness`)
+8. Identify the failing boundary in a sanitiser trace (`exploit-sanitiser-trace`)
+9. Minimise an input while retaining the same failure (`exploit-fuzz-minimise`)
+10. Separate memory mitigation from a root-cause fix (`exploit-safety-checks`)
