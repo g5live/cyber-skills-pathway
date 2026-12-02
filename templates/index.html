@@ -1,9 +1,10 @@
-{% extends 'learning_base.html' %}{% from 'notebook.html' import margin_note with context %}{% block content %}<span class="eyebrow">QUICKFIRE REINFORCEMENT</span><h1>One question.<br>Make the connection.</h1>{{ margin_note("Read the situation, then the question. What is it actually asking you to work out?", "Identify the clue that changes the decision.", "Identify the deciding evidence; apply the mechanism.") }}<p class="badge" id="timer-display">00:00</p><div class="split"><div><article class="card"><h2>Situation</h2><pre>{{ scenario.scenario }}</pre>{% if scenario.guidance %}<p>{{ scenario.guidance }}</p>{% endif %}<h2>Your next decision</h2><p>{{ scenario.objective }}</p></article><div id="explanation-box" class="card" style="display:none" role="status"><strong>Why it fits:</strong><p id="explanation-text">{{ scenario.explanation }}</p>{% if next_index is not none %}<a class="button" href="/scenario/{{ next_index }}">Next question ↗</a>{% else %}<a class="button" href="/results">See results ↗</a>{% endif %}</div></div><article class="card"><h2>Your answer</h2><label for="cli-input">Type the answer or command</label>{% if scenario.choices %}<fieldset class="activity-options"><legend>Choose the best answer</legend>{% for option in scenario.choices %}<label class="answer-option"><input type="radio" name="quickfire-answer" value="{{ option.value }}"><span>{{ option.label }}</span></label>{% endfor %}</fieldset>{% endif %}<input type="{{ 'hidden' if scenario.choices else 'text' }}" id="cli-input" autocomplete="off" maxlength="500" spellcheck="false" data-index="{{ index }}"><p class="muted">Practice workspace · commands are never executed.</p><button onclick="executeCommand()">Check answer</button><div id="terminal-feedback" role="status" style="display:none"></div></article></div>    <script>
+{% extends 'learning_base.html' %}{% from 'notebook.html' import margin_note with context %}{% block content %}<span class="eyebrow">QUICKFIRE REINFORCEMENT</span><h1>One question.<br>Make the connection.</h1>{{ margin_note("Read the situation, then the question. What is it actually asking you to work out?", "Identify the clue that changes the decision.", "Identify the deciding evidence; apply the mechanism.") }}<p class="badge" id="timer-display">00:00</p><p>Question {{ index + 1 }} of {{ total_questions }} · <a href="/results">Finish session</a></p><div class="split"><div><article class="card"><h2>Situation</h2><pre>{{ scenario.scenario }}</pre>{% if scenario.guidance %}<p>{{ scenario.guidance }}</p>{% endif %}<h2>Your next decision</h2><p>{{ scenario.objective }}</p></article><div id="explanation-box" class="card" style="display:none" role="status"><strong>Why it fits:</strong><p id="explanation-text">{{ scenario.explanation }}</p>{% if next_index is not none %}<a class="button" href="/scenario/{{ next_index }}">Next question ↗</a>{% else %}<a class="button" href="/results">See results ↗</a>{% endif %}</div></div><article class="card"><h2>Your answer</h2><label for="cli-input">Type the answer or command</label>{% if scenario.choices %}<fieldset class="activity-options"><legend>Choose the best answer</legend>{% for option in scenario.choices %}<label class="answer-option"><input type="radio" name="quickfire-answer" value="{{ option.value }}"><span>{{ option.label }}</span></label>{% endfor %}</fieldset>{% endif %}<input type="{{ 'hidden' if scenario.choices else 'text' }}" id="cli-input" autocomplete="off" maxlength="500" spellcheck="false" data-index="{{ index }}"><p class="muted">Practice workspace · commands are never executed.</p><button onclick="executeCommand()">Check answer</button><div id="terminal-feedback" role="status" style="display:none"></div></article></div>    <script>
         // Setup the live countdown timer
-        let timeLeft = {{ time_left }};
+        const deadline = Date.now() + {{ time_left }} * 1000;
         const timerDisplay = document.getElementById('timer-display');
 
         function updateTimer() {
+            const timeLeft = Math.ceil((deadline - Date.now()) / 1000);
             if (timeLeft <= 0) {
                 window.location.href = '/results'; // Force end when time is up
                 return;
@@ -18,7 +19,6 @@
             // Turn timer red in the final 60 seconds
             if (timeLeft <= 60) timerDisplay.style.color = '#dc3545';
 
-            timeLeft--;
         }
 
         setInterval(updateTimer, 1000);
@@ -43,7 +43,7 @@
             const explanationBox = document.getElementById('explanation-box');
 
             feedbackBox.style.display = 'block';
-            renderFeedback(feedbackBox, userCommand, '[*] Validating syntax...', 'status-info');
+            renderFeedback(feedbackBox, userCommand, 'Checking your answer…', 'status-info');
 
             try {
                 const response = await fetch('/api/validate', {

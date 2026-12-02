@@ -1,4 +1,6 @@
+import math
 import os
+import random
 import secrets
 import time
 from pathlib import Path
@@ -14,7 +16,9 @@ from core.engine import (
 )
 
 
-ALLOWED_TIME_LIMITS = frozenset({300, 600, 1200, 1800, 3600})
+QUICKFIRE_MINUTES = (5, 10, 20, 30, 60)
+ALLOWED_TIME_LIMITS = frozenset(minutes * 60 for minutes in QUICKFIRE_MINUTES)
+QUICKFIRE_EXAMS = {"security_plus": "Security+ SY0-701", "ccna": "CCNA 200-301 v1.1"}
 MAX_COMMAND_LENGTH = 500
 
 def session_secret():
@@ -54,7 +58,8 @@ def shared_experience():
 @app.route('/quickfire-reinforcement')
 @app.route('/command-practice')
 def home():
-    return render_template('menu.html', pathways=PATHWAYS)
+    return render_template('menu.html', pathways=PATHWAYS, exams=QUICKFIRE_EXAMS,
+                           durations=QUICKFIRE_MINUTES)
 
 
 @app.route('/start', methods=['POST'])
@@ -77,19 +82,34 @@ def start_lab():
     if any(module not in AVAILABLE_MODULES for module in selected_modules):
         return "Invalid training module.", 400
 
+    exam = request.form.get('exam', '')
+    if exam and exam not in QUICKFIRE_EXAMS:
+        return "Invalid exam selection.", 400
+    if exam:
+        selected_modules = [key for key, _, _, _ in PATHWAYS]
+
+    scenarios = build_scenario_list(selected_modules, difficulty)
+    eligible = [index for index, question in enumerate(scenarios)
+                if not exam or exam in question['concept']['exams']]
+    if not eligible:
+        return "No questions found for this selection.", 400
+
+    question_order = random.sample(eligible, min(len(eligible), time_limit // 60))
+    session['question_order'] = question_order
     session['difficulty'] = difficulty
     session['time_limit'] = time_limit
     session['modules'] = selected_modules
 
-    scenarios = build_scenario_list(selected_modules, difficulty)
-    session['total_questions'] = len(scenarios)
+    session['total_questions'] = len(question_order)
     session['solved'] = []
     session['end_time'] = time.time() + time_limit
 
-    if session['total_questions'] == 0:
-        return "Error: No scenarios found for this module/difficulty combination. Please add questions to the JSON files.", 400
-
     return redirect(url_for('scenario', index=0))
+
+
+def question_index(position):
+    order = session.get('question_order')
+    return order[position] if order is not None else position
 
 
 @app.route('/scenario/<int:index>')
@@ -99,10 +119,10 @@ def scenario(index):
     end_time = session.get('end_time')
     if not modules or difficulty not in AVAILABLE_DIFFICULTIES or end_time is None:
         return redirect(url_for('home'))
-    if time.time() >= end_time:
+    if time.time() >= end_time or index >= session.get('total_questions', 0):
         return redirect(url_for('results'))
 
-    scenario_data = get_scenario_by_index(modules, difficulty, index)
+    scenario_data = get_scenario_by_index(modules, difficulty, question_index(index))
     if not scenario_data:
         return redirect(url_for('results'))
 
@@ -112,12 +132,12 @@ def scenario(index):
         item=adapted(scenario_data['concept'],experience(progress_database()))
         key={3:'practice',4:'reinforce',5:'checkpoint'}[scenario_data['learning_stage']]
         scenario_data=dict(scenario_data,objective=item[key],guidance=item['learn'] if difficulty=='learning' else '')
-    time_left = max(0, int(end_time - time.time()))
+    time_left = max(0, math.ceil(end_time - time.time()))
 
     next_index = index + 1 if (index + 1) < session['total_questions'] else None
 
     return render_template('index.html', scenario=scenario_data, index=index, next_index=next_index,
-                           time_left=time_left)
+                           time_left=time_left, total_questions=session['total_questions'])
 
 
 @app.route('/api/validate', methods=['POST'])
@@ -141,7 +161,7 @@ def validate():
     if type(index) is not int or not 0 <= index < session['total_questions']:
         return jsonify({"correct": False, "message": "Invalid scenario index."}), 400
 
-    result = validate_command(user_command, session['modules'], session['difficulty'], index)
+    result = validate_command(user_command, session['modules'], session['difficulty'], question_index(index))
 
     if result.get('correct'):
         if index not in session.setdefault('solved', []):

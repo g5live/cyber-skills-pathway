@@ -142,7 +142,9 @@ class NineTopicQuickfireTests(unittest.TestCase):
             for level in AVAILABLE_DIFFICULTIES:
                 response=self.client.post('/start',data={'modules':topic,'difficulty':level,'time_limit':'300'})
                 self.assertEqual(response.status_code,302)
-                question=build_scenario_list([topic],level)[0]
+                with self.client.session_transaction() as state:
+                    index = state['question_order'][0]
+                question=build_scenario_list([topic],level)[index]
                 key={3:'answer',4:'reinforce_answer',5:'checkpoint_answer'}[question['learning_stage']]
                 response=self.client.post('/api/validate',json={'index':0,'command':question['concept'][key]})
                 self.assertTrue(response.get_json()['correct'])
@@ -159,3 +161,26 @@ class NineTopicQuickfireTests(unittest.TestCase):
         self.assertTrue(build_scenario_list(['foundations'],'learning')[0]['guidance'])
         self.assertFalse(build_scenario_list(['foundations'],'checking')[0]['guidance'])
         self.assertNotEqual(build_scenario_list(['foundations'],'practising')[0]['objective'],build_scenario_list(['foundations'],'checking')[0]['objective'])
+
+
+    def test_exam_sessions_match_the_timer_and_expire(self):
+        from unittest.mock import patch
+        from core.engine import build_scenario_list
+
+        for exam in ('security_plus', 'ccna'):
+            for minutes in (5, 10, 20, 30, 60):
+                response = self.client.post('/start', data={
+                    'exam': exam, 'difficulty': 'checking', 'time_limit': str(minutes * 60),
+                })
+                self.assertEqual(response.status_code, 302)
+                with self.client.session_transaction() as state:
+                    order = state['question_order']
+                    scenarios = build_scenario_list(state['modules'], 'checking')
+                    deadline = state['end_time']
+                self.assertEqual(len(set(order)), minutes)
+                self.assertTrue(all(exam in scenarios[index]['concept']['exams'] for index in order))
+                self.assertIn(f'Question 1 of {minutes}'.encode(), self.client.get('/scenario/0').data)
+                self.assertEqual(self.client.get(f'/scenario/{minutes}').location, '/results')
+        with patch('time.time', return_value=deadline + 1):
+            self.assertEqual(self.client.get('/scenario/0').location, '/results')
+            self.assertEqual(self.client.post('/api/validate', json={'index': 0, 'command': 'test'}).status_code, 400)

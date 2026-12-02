@@ -59,5 +59,97 @@
       {"prompt": "Which claim is justified for 8443: fixed, closed or not retested?", "answers": ["not retested"]}
     ],
     "rubric": "Use the selected port list and test vantage point. Distinguish a refusal from a verified remediation claim, and identify what you would retest next."
+  },
+  "privilege-duties": {
+    "title": "Scope a workload grant to one resource",
+    "artifact": "Workload: report-reader\nRequired: read invoices-2026\nOther resource: payroll-2026\nDefault policy: deny",
+    "tasks": [
+      {
+        "prompt": "Which single resource should the read grant name?",
+        "answers": [
+          "invoices-2026"
+        ]
+      },
+      {
+        "prompt": "Should the workload be allowed to read payroll-2026?",
+        "answers": [
+          "no",
+          "deny"
+        ]
+      },
+      {
+        "prompt": "Should the workload be allowed to write to invoices-2026?",
+        "answers": [
+          "no",
+          "deny"
+        ]
+      }
+    ],
+    "rubric": "Describe the precise identity, action and resource in the allow rule. Explain why logging access does not narrow a permission."
+  },
+  "recovery-targets": {
+    "title": "Judge a completed file restore",
+    "artifact": "Last usable recovery point: 09:45\nFailure: 10:00\nFile restored and checksum verified: 10:18\nRPO: 10 minutes\nRTO: 25 minutes",
+    "tasks": [
+      {
+        "prompt": "How many minutes of changes were outside the recovery point?",
+        "answers": [
+          "15",
+          "15 minutes"
+        ]
+      },
+      {
+        "prompt": "How many minutes did the recovery take from failure?",
+        "answers": [
+          "18",
+          "18 minutes"
+        ]
+      },
+      {
+        "prompt": "Which target was missed, RPO or RTO?",
+        "answers": [
+          "RPO"
+        ]
+      }
+    ],
+    "rubric": "Explain how the checksum confirms the restored file matches the backup while the recovery point determines which later changes were lost."
+  },
+  "ccna-dns-dhcp": {
+    "title": "Find why the IPv6 hostname fails",
+    "artifact": "Expected server address: 2001:db8:20::5\nClient reaches 2001:db8:20::5 by address.\nDNS lookup for portal.example returns AAAA 2001:db8:20::6.",
+    "tasks": [
+      {
+        "prompt": "Which DNS record type contains the incorrect value?",
+        "answers": [
+          "AAAA"
+        ]
+      },
+      {
+        "prompt": "What address should the record return?",
+        "answers": [
+          "2001:db8:20::5"
+        ]
+      }
+    ],
+    "rubric": "Use the direct test to explain why you would check DNS first. After correcting the record, check resolution and connect by hostname. Direct reachability alone does not verify the application."
+  },
+  "ccna-routing-table": {
+    "title": "Follow the IPv6 return path",
+    "artifact": "Client LAN: 2001:db8:10::/64 behind R1\nServer LAN: 2001:db8:20::/64 behind R2\nR1 has a route to the server LAN via R2.\nR2 has a connected route to the server LAN and no route covering the client LAN.\nThe server receives the diagnostic request and sends a reply via R2.",
+    "tasks": [
+      {
+        "prompt": "Which router lacks the route the reply needs?",
+        "answers": [
+          "R2"
+        ]
+      },
+      {
+        "prompt": "Which destination prefix is missing from that router's table?",
+        "answers": [
+          "2001:db8:10::/64"
+        ]
+      }
+    ],
+    "rubric": "Explain why the forward path can work independently of the return path. Verify the repaired table and confirm a complete round trip from the client."
   }
 }

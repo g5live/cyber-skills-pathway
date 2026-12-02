@@ -72,11 +72,13 @@ class CurrentStudyTests(unittest.TestCase):
         from core.engine import build_scenario_list
         questions=build_scenario_list(['security'],'practising')
         index=next(i for i,q in enumerate(questions) if q['id']=='cloud-casb-ztna')
-        self.client.post('/start',data={'modules':'security','difficulty':'practising','time_limit':'300'})
-        response=self.client.get('/scenario/'+str(index))
+        from unittest.mock import patch
+        with patch('random.sample', return_value=[index]):
+            self.client.post('/start',data={'modules':'security','difficulty':'practising','time_limit':'300'})
+        response=self.client.get('/scenario/0')
         self.assertIn(b'quickfire-answer',response.data)
         answer=questions[index]['concept']['answer']
-        result=self.client.post('/api/validate',json={'index':index,'command':answer})
+        result=self.client.post('/api/validate',json={'index':0,'command':answer})
         self.assertTrue(result.get_json()['correct'])
         self.assertEqual(progress(self.db),{})
 

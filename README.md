@@ -1,6 +1,8 @@
-<img src="assets/brand/g5live.svg" width="480" alt="G5LIVE — Build · Understand · Apply">
+<img src="static/brand/g5-mark.png" width="64" alt="G5LIVE emblem">
 
-# Cyber Skills Pathway
+# n00bodyToElite
+
+**From n00b to Elite**
 
 A local learning app for IT foundations, networking, cybersecurity, programming and working with AI. It helps you understand an idea, see it in use, and try it in a different situation.
 
@@ -9,11 +11,15 @@ A local learning app for IT foundations, networking, cybersecurity, programming 
 ## What you can do
 
 - Work through [279 lessons across ten pathways](docs/PATHWAY_CATALOGUE.md). Choose how much explanation and guidance you want.
-- Browse a lead lesson for each numbered **Security+ SY0-701** and **CCNA v1.1** objective. These maps show where to study; they do not predict exam readiness.
-- Revisit selected lessons after 48 hours or work through a simulated evidence pack. The app records first answers and reported help separately from lesson completion.
-- Keep progress in a local account, try Quickfire practice, or use the downloadable field guides. The optional AI tutor needs separate configuration.
+- Browse lead lessons for all 28 top-level **Security+ SY0-701** objectives and all 53 top-level **CCNA 200-301 v1.1** objectives. Use the maps to plan revision and practise CCNA configuration skills in a separate lab.
+- Revisit selected lessons after 48 hours or work through a simulated evidence pack on topics such as least privilege, recovery targets and IPv6 troubleshooting. The app records first answers and reported help separately from lesson completion.
+- Keep progress in a local account or use the downloadable field guides. The optional AI tutor needs separate configuration.
 
 Exercises are simulated. The app does not run submitted commands against a shell or target.
+
+## Quickfire
+
+Choose a Security+, CCNA or custom topic pool and one of five learning levels. A 5, 10, 20, 30 or 60 minute session draws up to one question per minute, depending on the size of the selected pool. Questions are shuffled and your result reflects the questions in that session. Quickfire results are for practice and do not change lesson progress.
 
 ## Run it locally
 
@@ -30,4 +36,4 @@ Open [the local dashboard](http://127.0.0.1:5000). In PyCharm, select the Python
 
 ## Current stage
 
-The app runs locally. There is a [private staging setup](docs/PRIVATE_STAGING.md) for rehearsing account recovery and restoring progress, but no public hosted service yet. The [roadmap](docs/PRODUCT_ROADMAP.md) and [release checklist](docs/RELEASE_READINESS.md) describe what comes next.
+The app runs locally. The [private staging runbook](docs/PRIVATE_STAGING.md) covers restricted access, account recovery and restoring progress. See the [roadmap](docs/PRODUCT_ROADMAP.md) and [release checklist](docs/RELEASE_READINESS.md) for the remaining hosting, licensing and asset rights checks.

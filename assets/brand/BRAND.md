@@ -1,8 +1,8 @@
-# G5LIVE brand
+# n00bodyToElite brand
 
-Build · Understand · Apply.
+From n00b to Elite.
 
-The shared identity uses the supplied metallic G5 emblem and G5LIVE wordmark. Keep the artwork’s aspect ratio and the app title separate. Use `g5live.svg` for repository and documentation banners and the square dark emblem for small app and project icons. See the [shared dark, light and winter artwork](https://github.com/g5live/g5live/tree/main/assets/brand).
+Use the metallic G5 emblem next to the n00bodyToElite wordmark and tagline. Keep the emblem square and render the wordmark and tagline as text. Use the square emblem on its own for small icons. G5LIVE’s shared artwork carries Build · Understand · Apply. See the [shared dark, light and winter artwork](https://github.com/g5live/g5live/tree/main/assets/brand).
 
 | Role | Light | Dark |
 | --- | --- | --- |

@@ -17,6 +17,12 @@
     "answers": ["/26", "26"],
     "feedback": "Five host bits yield 30 ordinary usable addresses; six yield 62. The prefix is 32 minus 6, or /26."
   },
+  "password-salts": {
+    "version": 1,
+    "prompt": "A team already gives every password its own random salt. What makes each offline guess cost more: a longer salt or a deliberately slow password-hashing scheme?",
+    "answers": ["a deliberately slow password-hashing scheme", "deliberately slow password-hashing scheme", "slow password hashing"],
+    "feedback": "The salt frustrates reuse of work across accounts. The password-hashing scheme and its cost settings increase the work needed for each guess."
+  },
   "ccna-wlan-trunk": {
     "version": 1,
     "prompt": "Two switches trunk VLANs 30 and 40. Voice in VLAN 40 works locally at both ends but not across the link. The allowed lists show SW-A: 30,40 and SW-B: 30. Which VLAN is missing from the second list?",

@@ -73,9 +73,13 @@ class SecurityCommandLabTests(unittest.TestCase):
 
     def test_correct_command_is_recorded(self):
         self.start_session()
+        from core.engine import build_scenario_list
+        with self.client.session_transaction() as training_session:
+            index = training_session["question_order"][0]
+        question = build_scenario_list(["foundations"], "practising")[index]
         response = self.client.post(
             "/api/validate",
-            json={"command": "pwd", "index": 0},
+            json={"command": question["concept"]["answer"], "index": 0},
         )
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.get_json()["correct"])
