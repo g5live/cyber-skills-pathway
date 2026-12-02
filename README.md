@@ -1,4 +1,4 @@
-<img src="static/brand/g5-mark.png" width="64" alt="G5LIVE emblem">
+<img src="static/brand/g5_n00b.jpg" width="640" alt="n00bodyToElite — Go from n00b to Elite">
 
 # n00bodyToElite
 
