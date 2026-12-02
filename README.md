@@ -6,7 +6,7 @@
 
 A local learning app for IT foundations, networking, cybersecurity, programming and working with AI. It helps you understand an idea, see it in use, and try it in a different situation.
 
-**Learn → Observe → Practise → Reinforce → Check**
+**Spot → Watch → Apply → Drill → Prove**
 
 ## What you can do
 
@@ -16,6 +16,8 @@ A local learning app for IT foundations, networking, cybersecurity, programming 
 - Keep progress in a local account or use the downloadable field guides. The optional AI tutor needs separate configuration.
 
 Exercises are simulated. The app does not run submitted commands against a shell or target.
+
+See the learner ranks on the dashboard for examples of what progress can look like, from n00b to Elite.
 
 ## Quickfire
 

@@ -5,7 +5,7 @@ import sqlite3
 from pathlib import Path
 from functools import lru_cache
 
-STAGES = ('Learning', 'Observing', 'Practising', 'Reinforcing', 'Checking')
+STAGES = ('Spot', 'Watch', 'Apply', 'Drill', 'Prove')
 PATHWAYS = [
     ('ai', '✦', 'Utilising AI', False),
     ('foundations', '🧱', 'Foundational Skills', False),
